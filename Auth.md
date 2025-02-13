@@ -6,7 +6,7 @@
 
 ### Response
 
-JSON
+```JSON
 {
     "code": 200,
     "messages": [],
@@ -88,4 +88,4 @@ JSON
             }
         }
     }
-}
+}```
