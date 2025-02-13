@@ -97,10 +97,12 @@
  
  [POST] http://127.0.0.1:8282/api/v2/auth/signup/existence
 
+
 Form Data
 | Key     | Value Example  | Description                  |
 |---------|--------------|------------------------------|
 | `msisdn` | `1234567890` | The mobile number to check. |
+
 
 Example Request Using cURL
 ```sh
