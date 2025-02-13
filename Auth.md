@@ -1,4 +1,4 @@
-# Get The Mobile App Current Version for android and ios
+# Version - get The Mobile App Current Version
 
 ### /api/v2/version
 
@@ -93,7 +93,7 @@
 }
 ```
 
-# Verify whether MSSISDN already belongs to an user or not
+# SignUp - Verify whether MSSISDN already belongs to an user or not
 
 ### /api/v2/auth/signup/existence
 
@@ -149,6 +149,268 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
     "code": 422,
     "messages": [
         "The mobile number format is invalid."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+
+# SignUp - OTP Verify
+
+### /api/v2/auth/signup/verify-otp
+
+### Request
+ 
+ [POST] http://127.0.0.1:8282/api/v2/auth/signup/verify-otp
+
+
+Form Data
+| Key     | Value Example  | Description                  |
+|---------|--------------|------------------------------|
+| `mobile_number` | `8801784563942` | The mobile number to check. |
+| `otp` | `123456` | otp. |
+
+
+Example Request Using cURL
+```sh
+curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "mobile_number=8801784563942" \
+     -d "otp=123456"
+```
+
+### Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Mobile number verification has been passed."
+    ],
+    "data": null
+}
+```
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": {
+        "otp_expired_time": 2,
+        "status": "not_exist"
+    }
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The mobile number format is invalid."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The otp must be 6 digits."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Incorrect OTP."
+    ],
+    "data": null
+}
+```
+
+# SignUp - Store Firebase Mobile Number Verification Information
+
+### /api/v2/auth/signup/firebase-auth-info
+
+### Request
+ 
+ [POST] http://127.0.0.1:8282/api/v2/auth/signup/firebase-auth-info
+
+
+Form Data
+| Key     | Value Example  | Description                  |
+|---------|--------------|------------------------------|
+| `mobile_number` | `8801784563942` | The mobile number to check. |
+| `uid` | `a7f9b3c2-4d1e-11ee-b962-0242ac120002` | A long random text. |
+
+
+Example Request Using cURL
+```sh
+curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "mobile_number=8801784560010" \
+     -d "uid=a7f9b3c2-4d1e-11ee-b962-0242ac120002"
+```
+
+### Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Thank you for the information."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The mobile number format is invalid."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+# SignUp - Store Firebase Mobile Number Verification Information
+
+### /api/v2/auth/signup/firebase-auth-info
+
+### Request
+ 
+ [POST] http://127.0.0.1:8282/api/v2/auth/signup/firebase-auth-info
+
+
+Form Data
+| Key     | Value Example  | Description                  |
+|---------|--------------|------------------------------|
+| `mobile_number` | `8801784563942` | The mobile number to check. |
+| `uid` | `a7f9b3c2-4d1e-11ee-b962-0242ac120002` | A long random text. |
+
+
+Example Request Using cURL
+```sh
+curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "mobile_number=8801784560010" \
+     -d "uid=a7f9b3c2-4d1e-11ee-b962-0242ac120002"
+```
+
+### Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Thank you for the information."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The mobile number format is invalid."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+# SignUp - SignUp Accept T&C + SignUp Completion
+
+### /api/v2/auth/signup/completion
+
+### Request
+ 
+ [POST] http://127.0.0.1:8282/api/v2/auth/signup/completion
+
+
+Form Data
+| Key     | Value Example  | Description                  |
+|---------|--------------|------------------------------|
+| `mobile_number` | `8801784563942` | The mobile number to check. |
+| `accept` | `1` | accepted or not. |
+| `otp` | `123456` | Sent Otp. |
+| `pin` | `1235` | Pin. |
+| `confirm_pin` | `1235` | Pin confirmation. |
+
+
+Example Request Using cURL
+```sh
+curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "mobile_number=8801784560010" \
+     -d "accept=1"
+     -d "otp=123456"
+     -d "pin=1235"
+     -d "confirm_pin=1235"
+```
+
+### Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Welcome to ST Pay."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The mobile number has already been taken."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Registration process failed."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The accept field is required."
     ],
     "data": null,
     "error_title": null
