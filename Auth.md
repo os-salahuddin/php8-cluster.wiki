@@ -1,6 +1,6 @@
 # Get The Mobile App Current Version for android and ios
 
-### Endpoint /api/v2/version
+### /api/v2/version
 
 ### Request
  
@@ -95,7 +95,7 @@
 
 # Verify whether MSSISDN already belongs to an user or not
 
-### Endpoint /api/v2/auth/signup/existence
+### /api/v2/auth/signup/existence
 
 ### Request
  
