@@ -1,5 +1,7 @@
 # Get The Mobile App Current Version for android and ios
 
+### Endpoint /api/v2/version
+
 ### Request
  
  [GET] http://127.0.0.1:8282/api/v2/version 
@@ -92,6 +94,8 @@
 ```
 
 # Verify whether MSSISDN already belongs to an user or not
+
+### Endpoint /api/v2/auth/signup/existence
 
 ### Request
  
