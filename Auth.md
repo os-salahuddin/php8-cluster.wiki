@@ -90,3 +90,22 @@
     }
 }
 ```
+
+# Verify whether MSSISDN already belongs to an user or not
+
+### Request
+ 
+ [POST] http://127.0.0.1:8282/api/v2/auth/signup/existence
+### Response
+
+
+## Form Data
+| Key     | Value Example  | Description                  |
+|---------|--------------|------------------------------|
+| `msisdn` | `1234567890` | The mobile number to check. |
+
+## Example Request Using cURL
+```sh
+curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
+     -H "Content-Type: application/x-www-form-urlencoded" \
+     -d "msisdn=1234567890"
