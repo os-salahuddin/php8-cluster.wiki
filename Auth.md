@@ -111,7 +111,6 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 ### Response
 
 200
-
 ```JSON
 {
     "code": 200,
@@ -126,7 +125,6 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 ```
 
 200
-
 ```JSON
 {
     "code": 200,
@@ -139,7 +137,6 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 ```
 
 422
-
 ```JSON
 {
     "code": 422,
