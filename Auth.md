@@ -96,10 +96,8 @@
 ### Request
  
  [POST] http://127.0.0.1:8282/api/v2/auth/signup/existence
-### Response
 
-
-## Form Data
+Form Data
 | Key     | Value Example  | Description                  |
 |---------|--------------|------------------------------|
 | `msisdn` | `1234567890` | The mobile number to check. |
@@ -109,3 +107,46 @@
 curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
      -H "Content-Type: application/x-www-form-urlencoded" \
      -d "msisdn=1234567890"
+
+### Response
+
+200
+
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Sorry! The mobile number already in use."
+    ],
+    "data": {
+        "status": "migrate",
+        "kyc_status": 1
+    }
+}
+```
+
+200
+
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": {
+        "otp_expired_time": 2,
+        "status": "not_exist"
+    }
+}
+```
+
+422
+
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The mobile number format is invalid."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
