@@ -103,90 +103,14 @@ This route provides the current app information for Android and iOS, a list of a
 
 |     |     |     |     |
 | --- | --- | --- | --- |
-| Parameter                                      | Type     | Description                                                                                       | Always Present |
-| ---------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------- | -------------- |
-| code                                           | String   | Result code (e.g., SUCCESS)                                                                       | Yes            |
-| message                                        | String   | Result message                                                                                   | Yes            |
-| response.skipSelection                         | Boolean  | Indicates if the pax selection should be skipped, only applicable for manual void                | Yes            |
-| response.automationType                        | Boolean  | Indicates if automation is supported                                                              | Yes            |
-| response.partialPaxAutomation                  | Boolean  | Indicates if automated void is possible for partial passenger selection                          | Yes            |
-| response.bookingCode                           | String   | Booking code                                                                                     | Yes            |
-| response.reissueCode                           | String   | Reissue code (if applicable)                                                                      | No             |
-| response.pendingModifications                  | Array    | List of pending modifications (empty if none)                                                     | Yes            |
-| response.itinerary.providerCode                | String   | Provider code                                                                                   | Yes            |
-| response.itinerary.sequenceCode                | String   | Sequence code                                                                                   | Yes            |
-| response.itinerary.automationSupported         | Boolean  | Indicates if automation is supported for the itinerary (nullable)                                | No             |
-| response.itinerary.isFromCache                | Boolean  | Indicates if the itinerary is retrieved from cache                                                | Yes            |
-| response.itinerary.deal                        | Object   | Deal information (nullable)                                                                      | No             |
-| response.itinerary.gatewayCurrency             | String   | Gateway currency                                                                                 | Yes            |
-| response.itinerary.instantPurchase             | Boolean  | Indicates if instant purchase is available                                                        | Yes            |
-| response.itinerary.isDomestic                 | Boolean  | Indicates if the itinerary is domestic                                                            | Yes            |
-| response.itinerary.isRefundable               | Boolean  | Indicates if the itinerary is refundable                                                          | Yes            |
-| response.itinerary.points.earn                 | Number   | Points earned (default 0)                                                                         | Yes            |
-| response.itinerary.refundableMsg              | String   | Refundable message (empty string)                                                                  | Yes            |
-| response.itinerary.totalDuration              | Number   | Total duration of the itinerary (minutes)                                                         | Yes            |
-| response.itinerary.attachment                  | Boolean  | Indicates if attachment is available                                                              | Yes            |
-| response.itinerary.attachmentMessage           | String   | Attachment message (nullable)                                                                     | No             |
-| response.itinerary.departStartDate.date        | String   | Departure start date (YYYY-MM-DD)                                                                 | Yes            |
-| response.itinerary.departStartDate.time        | String   | Departure start time (HH:MM:SS)                                                                   | Yes            |
-| response.itinerary.departStartDate.timezone    | Number   | Departure start time zone offset (hours)                                                          | Yes            |
-| response.itinerary.currency                    | String   | Currency code                                                                                   | Yes            |
-| response.itinerary.displayPrice.discount       | Number   | Discount amount                                                                                  | Yes            |
-| response.itinerary.displayPrice.perAdultBreakdown.currency | String | Currency code for adult fare breakdown                                                          | Yes            |
-| response.itinerary.displayPrice.perAdultBreakdown.base | Number | Base fare for adult                                                                              | Yes            |
-| response.itinerary.displayPrice.perAdultBreakdown.tax  | Number | Tax amount for adult                                                                              | Yes            |
-| response.itinerary.displayPrice.perAdultBreakdown.total | Number | Total fare for adult                                                                             | Yes            |
-| response.itinerary.displayPrice.perChildBreakdown.currency | String | Currency code for child fare breakdown (default 0)                                                | Yes            |
-| response.itinerary.displayPrice.perChildBreakdown.base | Number | Base fare for child (default 0)                                                                   | Yes            |
-| response.itinerary.displayPrice.perChildBreakdown.tax  | Number | Tax amount for child (default 0)                                                                  | Yes            |
-| response.itinerary.displayPrice.perChildBreakdown.total | Number | Total fare for child (default 0)                                                                 | Yes            |
-| response.itinerary.displayPrice.perInfantBreakdown.currency | String | Currency code for infant fare breakdown (default 0)                                               | Yes            |
-| response.itinerary.displayPrice.perInfantBreakdown.base | Number | Base fare for infant (default 0)                                                                  | Yes            |
-| response.itinerary.displayPrice.perInfantBreakdown.tax  | Number | Tax amount for infant (default 0)                                                                 | Yes            |
-| response.itinerary.displayPrice.perInfantBreakdown.total | Number | Total fare for infant (default 0)                                                                | Yes            |
-| response.itinerary.displayPrice.totalFare.currency | String  | Currency code for total fare                                                                     | Yes            |
-| response.itinerary.displayPrice.totalFare.base | Number   | Base fare total                                                                                 | Yes            |
-| response.itinerary.displayPrice.totalFare.tax  | Number   | Total tax amount                                                                                 | Yes            |
-| response.itinerary.displayPrice.totalFare.advanceIncomeTax | Number | Advance income tax (default 0)                                                                   | Yes            |
-| response.itinerary.displayPrice.totalFare.total | Number   | Total fare (including all pax)                                                                    | Yes            |
-| response.itinerary.displayPrice.totalFare.promotionalAmount | Number | Total fare (including all pax) after applying discount                                          | Yes            |
-| response.itinerary.displayPrice.miniRules      | Number   | Total fare (including all pax) after applying discount                                          | Yes            |
-| response.itinerary.legs                         | Array    | List of flight legs                                                                               | Yes            |
-| itinerary.legs[0].searchCode                   | String   | Unique search code for the leg                                                                   | Yes            |
-| itinerary.legs[0].airlines.code                | String   | Airline code                                                                                     | Yes            |
-| itinerary.legs[0].airlines.short               | String   | Short airline name                                                                               | Yes            |
-| itinerary.legs[0].airlines.full                | String   | Full airline name                                                                                 | Yes            |
-| itinerary.legs[0].airlines.logo                | String   | URL of airline logo (if available)                                                               | No             |
-| itinerary.legs[0].origin.airport               | String   | Origin airport name                                                                               | Yes            |
-| itinerary.legs[0].origin.city                  | String   | Origin city name                                                                                 | Yes            |
-| itinerary.legs[0].origin.code                  | String   | Origin airport code                                                                               | Yes            |
-| itinerary.legs[0].origin.country               | String   | Origin country code                                                                               | Yes            |
-| itinerary.legs[0].destination.airport          | String   | Destination airport name                                                                          | Yes            |
-| itinerary.legs[0].destination.city             | String   | Destination city name                                                                             | Yes            |
-| itinerary.legs[0].destination.code             | String   | Destination airport code                                                                          | Yes            |
-| itinerary.legs[0].destination.country          | String   | Destination country code                                                                          | Yes            |
-| itinerary.legs[0].marketingAirline             | String   | Marketing airline code                                                                            | Yes            |
-| itinerary.legs[0].operatedBy                  | String   | Airline operating the flight                                                                      | Yes            |
-| itinerary.legs[0].stop                         | Number   | Number of layovers                                                                                | Yes            |
-| itinerary.legs[0].isHiddenStopExist           | Boolean  | Indicates if hidden stopovers exist                                                               | Yes            |
-| itinerary.legs[0].arrivalDateTime.date        | String   | Arrival date (YYYY-MM-DD)                                                                         | Yes            |
-| itinerary.legs[0].arrivalDateTime.time        | String   | Arrival time (HH:MM:SS)                                                                           | Yes            |
-| itinerary.legs[0].arrivalDateTime.timezone    | Number   | Arrival time zone offset (hours)                                                                  | Yes            |
-| itinerary.legs[0].departureDateTime.date      | String   | Departure date (YYYY-MM-DD)                                                                       | Yes            |
-| itinerary.legs[0].departureDateTime.time      | String   | Departure time (HH:MM:SS)                                                                         | Yes            |
-| itinerary.legs[0].departureDateTime.timezone  | Number   | Departure time zone offset (hours)                                                                | Yes            |
-| itinerary.legs[0].duration                     | Number   | Flight duration (minutes)                                                                         | Yes            |
-| itinerary.legs[0].segments[0]                 | Object   | Details of the flight segment                                                                     | Yes            |
-| itinerary.legs[0].segments[0].searchCode      | String   | Unique search code for the segment (same as leg search code)                                       | Yes            |
-| itinerary.legs[0].segments[0].sequenceNumber  | Number   | Segment sequence number                                                                           | Yes            |
-| itinerary.legs[0].segments[0].flightNumber    | String   | Flight number                                                                                   | Yes            |
-| itinerary.legs[0].segments[0].marketingAirline | String   | Marketing airline code (same as leg)                                                              | Yes            |
-| itinerary.legs[0].segments[0].operatedBy      | String   | Airline operating the flight (same as leg)                                                        | Yes            |
-| itinerary.legs[0].segments[0].aircraft.code   | String   | Aircraft code                                                                                   | Yes            |
-| itinerary.legs[0].segments[0].aircraft.model  | String   | Aircraft model                                                                                  | Yes            |
-| itinerary.legs[0].segments[0].origin.airport  | String   | Origin airport name (same as leg)                                                                 | Yes            |
-| itinerary.legs[0].segments[0].origin.city     | String   | Origin city name (same as leg)                                                                   
-
+| Parameter | Type | Description | Always Present |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | String | Result message | Yes |
+| data.is_maintenance | Boolean | Indicates whether system is in maintenance mode | Yes |
+| data.android | String | Current app version for android | Yes |
+| data.ios | String | Current app version for ios | Yes |
+| data.active_features | JSON | List of active features (e.g. add money, send money, instant transfer and so on) | Yes |
+| data.app_contents | JSON | Provide info about mobile ui (e.g left menu, home, favourites, promotional banner and so on) and rules (e.g idle time, otp expired time, playstore app id) | Yes  |
 
 
 
