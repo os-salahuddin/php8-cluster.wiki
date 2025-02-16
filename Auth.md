@@ -437,3 +437,551 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
     "error_title": null
 }
 ```
+
+
+
+
+
+
+
+# Signin 
+This api is used for sign in, sign in with otp(new device) and sign in pin set verify otp.
+
+
+## Sign In
+ 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signin
+```
+
+### Sample request
+
+```JSON
+{
+    "mobile_number" : "+8801784563942",
+    "pin": "1235",
+    "device_id": "A156FE5F-0A64-4D92-B671-D80A29BCB008"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `pin` | string | mobile number | Yes |
+| `device_id` | string | mobile number | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Welcome to ST Pay."
+    ],
+    "data": {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYzkzNGZlNzNkZmJmOGQ0YWE5YWMzZWI3OGY1MmNhMTVhMzEyYmE0NDhkNjY0MGM2M2RhODA5NmU3NWNjOWQzZDQ5MDc0YmRlNzQ5ZTA1OTciLCJpYXQiOjE3Mzk3MDU2MzguODAxNDkzLCJuYmYiOjE3Mzk3MDU2MzguODAxNDk1LCJleHAiOjE3NzEyNDE2MzguNzk5OTE3LCJzdWIiOiIxMDAwMDE2NTAiLCJzY29wZXMiOltdfQ.WwfMkSPk3GGnOlQv6h3GhABZZjmSnktxSjig6_McsT2JncWsdxeLshYrcz9j9Ifp9-eWducC4GXradj8Jdwm_jlp3wpxb0-CIbtnbVzCJny3LDSktme_hax0GB2oLH8GvwgVBqIZS16KXXP7pxVrIxF3Zx2IifMxGiTKFaqd9Y81yFPkXlxv0taD6cSiGP_SR1k9wxer9YUo3176_0sd7Rqa2KR1LPbOx_tY73-X5Okq4He4xmSRQBw1mcSFqyPkJL3p_AyCOknTY8WANHKRuCfjdZAMw-WubLKBoeW4bcqX57iplGImODaLOz1ZgMQMGch6xlTH1lfVFnzmmGufiDoHb7tFVELCec0zyUxNiif-Sgv5YGjYzkEzrecSwObRl4YQCVr_oZbaBpWlITxVxoX-U3SDYo0OakT69ct5Qs9RB-BF3tmT7HFK0QkbjSlCUB6SSKpTK8yPhu09woV1NBOJeGBEsK1GzNM6PKJ5wlzdWY2ZYwIwJmR6V8SiIQ58Hgilinyc0SvY7CXoczmEhCUo5IiIhwJjK3OAB9C8POsProykcuEKbdSj3qg7OEZ69juEwgx_DLjQxoQdFJpRiQik1hOglQbYPnxn7OQpDMwZ1xaRC4CBgAWxSucNN3Gwd9K0hNWewgq57jXXInzwtMh54nm-cDz1kE18VEdaS0Q",
+        "status": "old_device",
+        "kyc_status": 1,
+        "invoice_token": ""
+    }
+}
+```
+
+503
+```JSON
+{
+    "code": 503,
+    "messages": [
+        "STPay is currently down for scheduled upgrade"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": {
+        "signup": true,
+        "token": null,
+        "kyc_status": -1,
+        "invoice_token": null
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.signup | Int | otp expired time | No |
+| data.token | string | authentication token | No |
+| data.kyc_status | string | is KYC verified | No |
+| data.invoice_token | string | invoice token | No |
+
+
+## Sign In With OTP
+ 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signin/verify-otp
+```
+
+### Sample request
+
+```JSON
+{
+    "device_id": "A156FE5F-0A64-4D92-B671-D80A29BCB008",
+    "mobile_number": "+8801910097586",
+    "otp": "123456",
+    "pin": "1235"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `device_id` | string | mobile number | Yes |
+| `mobile_number` | string | mobile number | Yes |
+| `otp` | string | otp | Yes |
+| `pin` | string | user pin | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Welcome to ST Pay."
+    ],
+    "data": {
+        "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIxIiwianRpIjoiYzkzNGZlNzNkZmJmOGQ0YWE5YWMzZWI3OGY1MmNhMTVhMzEyYmE0NDhkNjY0MGM2M2RhODA5NmU3NWNjOWQzZDQ5MDc0YmRlNzQ5ZTA1OTciLCJpYXQiOjE3Mzk3MDU2MzguODAxNDkzLCJuYmYiOjE3Mzk3MDU2MzguODAxNDk1LCJleHAiOjE3NzEyNDE2MzguNzk5OTE3LCJzdWIiOiIxMDAwMDE2NTAiLCJzY29wZXMiOltdfQ.WwfMkSPk3GGnOlQv6h3GhABZZjmSnktxSjig6_McsT2JncWsdxeLshYrcz9j9Ifp9-eWducC4GXradj8Jdwm_jlp3wpxb0-CIbtnbVzCJny3LDSktme_hax0GB2oLH8GvwgVBqIZS16KXXP7pxVrIxF3Zx2IifMxGiTKFaqd9Y81yFPkXlxv0taD6cSiGP_SR1k9wxer9YUo3176_0sd7Rqa2KR1LPbOx_tY73-X5Okq4He4xmSRQBw1mcSFqyPkJL3p_AyCOknTY8WANHKRuCfjdZAMw-WubLKBoeW4bcqX57iplGImODaLOz1ZgMQMGch6xlTH1lfVFnzmmGufiDoHb7tFVELCec0zyUxNiif-Sgv5YGjYzkEzrecSwObRl4YQCVr_oZbaBpWlITxVxoX-U3SDYo0OakT69ct5Qs9RB-BF3tmT7HFK0QkbjSlCUB6SSKpTK8yPhu09woV1NBOJeGBEsK1GzNM6PKJ5wlzdWY2ZYwIwJmR6V8SiIQ58Hgilinyc0SvY7CXoczmEhCUo5IiIhwJjK3OAB9C8POsProykcuEKbdSj3qg7OEZ69juEwgx_DLjQxoQdFJpRiQik1hOglQbYPnxn7OQpDMwZ1xaRC4CBgAWxSucNN3Gwd9K0hNWewgq57jXXInzwtMh54nm-cDz1kE18VEdaS0Q",
+        "status": "old_device",
+        "kyc_status": 1,
+        "invoice_token": ""
+    }
+}
+```
+
+503
+```JSON
+{
+    "code": 503,
+    "messages": [
+        "STPay is currently down for scheduled upgrade"
+    ],
+    "data": null
+}
+```
+
+401
+```JSON
+{
+    "code": 401,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": {
+        "signup": true,
+        "token": null,
+        "kyc_status": -1,
+        "invoice_token": null
+    }
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! The verification code has been expired."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.signup | Int | otp expired time | No |
+| data.token | string | authentication token | No |
+| data.kyc_status | string | is KYC verified | No |
+| data.invoice_token | string | invoice token | No |
+
+
+
+## Set Pin Verify OTP
+ 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signin/set-pin-verify-otp
+```
+
+### Sample request
+
+```JSON
+{
+    "mobile_number": "+8801910097586",
+    "otp": "123456"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `otp` | string | otp | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Mobile number verification has been passed."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! The verification code has been expired."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Sorry! Incorrect OTP."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Response data (null or object) | No |
+
+
+## Set Pin with OTP
+ 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signin/set-pin
+```
+
+### Sample request
+
+```JSON
+{
+    "mobile_number": "+8801910097586",
+    "otp": "123456",
+    "pin": "1235",
+    "confirm_pin": "1235"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `otp` | string | otp | Yes |
+| `pin` | string | user pin | Yes |
+| `confirm_pin` | string | confirmation pin | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! PIN has been set successfully."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! The verification code has been expired."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Security PIN setup process failed
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Sorry! Incorrect OTP."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Response data (null or object) | No |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Reset Pin 
+This api is responsible to reset pin.
+
+
+## Request reset pin 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/request
+```
+
+### Sample request
+
+```JSON
+{
+    "mobile_number": "+8801910097586"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Mobile number verification has been passed."
+    ],
+    "data": {
+        "otp_expired_time": 2
+    }
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! The verification code has been expired."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.otp_expired_time | Int | OTP expired time| No |
+
+
+
+
+## Verify OTP
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/verify-otp
+```
+
+### Sample request
+
+```JSON
+{
+    "mobile_number": "+8801910097586",
+    "otp": "123456"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `otp` | string | mobile number | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "A verification code has been sent to your mobile number."
+    ],
+    "data": {
+        "status": "nid_found",
+        "token":"$2y$10$dwmf07d4nGVUfteVWzka9.L3RxgCJeI5j8fnElrq45tF/6qNwIyIu"      
+    }
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! This user profile not found."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.status | String | status text (i.e nid_found) | No |
+| data.token | String | temporary token | No |
+
+
+
+## NID upload (If not exists)
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
+```
