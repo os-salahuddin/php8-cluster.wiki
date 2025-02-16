@@ -4,7 +4,7 @@
 
 ### Request
  
- [GET] ````http://127.0.0.1:8282/api/v2/version 
+ [GET] ````http://127.0.0.1:8282/api/v2/version```` 
 
 ### Response
 
