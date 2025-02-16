@@ -1,4 +1,9 @@
-# Version - get The Mobile App Current Version
+# Version
+
+This API helps the mobile app determine the latest version, check for maintenance status, configure available features
+
+## Get Version
+This route provides the current app information for Android and iOS, a list of active features, Firebase channels, and checks whether the system is in maintenance mode.
 
 ### /api/v2/version
 
