@@ -1501,8 +1501,8 @@ This api provides Terms and conditions data.
 
 
 
-
-## Firebase Token Update
+# Firebase
+## Token Update
 ### URL
 ```
 [POST] http://127.0.0.1:8282/api/v1/private/user/firebase-token-update
@@ -1567,8 +1567,8 @@ This api provides Terms and conditions data.
 
 
 
-
-## KYC Photo Upload
+# KYC
+## Photo Upload
 ### URL
 ```
 [POST] http://127.0.0.1:8282/api/v1/private/kyc/upload-photo
