@@ -985,3 +985,662 @@ This api is responsible to reset pin.
 ```
 [POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
 ```
+
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `token` | string | token | Yes |
+| `document_type_id` | Int | document type id | Yes |
+| `document_copy` | File | NID front | Yes |
+| `document_copy_2` | File | NID back | Yes |
+| `nid_no` | string | nid no | Yes |
+| `date_of_birth` | string | date of birth | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Thank you for uploading your verification document information."
+    ],
+    "data": null
+}
+```
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Sorry! User already added one verification document of this type"
+    ],
+    "data": null
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+403
+```JSON
+{
+    "code": 403,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The document copy field is required.",
+        "The document copy 2 field is required."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Response data (null or object) | No |
+
+
+## NID upload (If not exists)
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
+```
+
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `token` | string | token | Yes |
+| `document_type_id` | Int | document type id | Yes |
+| `document_copy` | File | NID front | Yes |
+| `document_copy_2` | File | NID back | Yes |
+| `nid_no` | string | nid no | Yes |
+| `date_of_birth` | string | date of birth | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Thank you for uploading your verification document information."
+    ],
+    "data": null
+}
+```
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Sorry! User already added one verification document of this type"
+    ],
+    "data": null
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+403
+```JSON
+{
+    "code": 403,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The document copy field is required.",
+        "The document copy 2 field is required."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Response data (null or object) | No |
+
+
+
+## Selfie Verification
+
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/verify-selfie
+```
+
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `token` | String | document type id | Yes |
+| `selfie` | File | Selfie | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Selfie verification completed."
+    ],
+    "data": {
+        "status": "selfie_verified"
+    }
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+403
+```JSON
+{
+    "code": 403,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Image upload failed. Please try again"
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.status | String | Selfie verify status | No |
+
+
+
+## Selfie Verification
+
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/verify-selfie
+```
+
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `token` | String | document type id | Yes |
+| `selfie` | File | Selfie | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! Selfie verification completed."
+    ],
+    "data": {
+        "status": "selfie_verified"
+    }
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+403
+```JSON
+{
+    "code": 403,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Image upload failed. Please try again"
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.status | String | Selfie verify status | No |
+
+
+
+## Reset Pin
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/reset
+```
+### Sample request
+
+```JSON
+{
+    "mobile_number": "+8801784563942",
+    "token": "$2y$10$dwmf07d4nGVUfteVWzka9.L3RxgCJeI5j8fnElrq45tF/6qNwIyIu",
+    "pin": "1235",
+    "confirm_pin": "1235"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `token` | String | token | Yes |
+| `pin` | String | Pin | Yes |
+| `confirm_pin` | String | confirm pin | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Congratulations! PIN has been updated successfully."
+    ],
+    "data": null
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+404
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user profile not found.
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Object or null | Yes |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Terms and Conditions
+This api provides Terms and conditions data.
+
+
+## General 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/general
+```
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for general | Yes |
+
+
+## konnect 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/konnect
+```
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition?content=konnect"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for Konnect | Yes |
+
+
+## Biometric 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/biometric
+```
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition?content=biometric"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for biometric | Yes |
+
+
+
+
+
+
+
+## Firebase Token Update
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/private/user/firebase-token-update
+```
+### Sample request
+
+```JSON
+{
+  "fcm_key": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9",
+  "push_cur_version": "1",
+  "push_handset_model": "iPhone 14 Pro",
+  "push_imei": "A156FE5F-0A64-4D92-B671-D80A29BCB008",
+  "push_os": "ios",
+  "push_platform": "firebase",
+  "push_os_version": "v18.1"
+}
+```
+
+### Sample Request Format
+
+| Parameter            | Type   | Description                                    | Always Present |
+|----------------------|--------|------------------------------------------------|---------------|
+| `fcm_key`           | string | FCM key for push notifications | Yes |
+| `push_cur_version`  | string | Current version of the push notification system | Yes |
+| `push_handset_model` | string | Model of handset/device | Yes |
+| `push_imei`         | string | IMEI number of the device | Yes |
+| `push_os`          | string | OS (e.g., Android, iOS) | Yes |
+| `push_platform`     | string | Platform type (e.g., mobile, web) | Yes |
+| `push_os_version`   | string | OS Version | Yes |
+
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": null
+}
+```
+
+401
+```JSON
+{
+    "code": 401,
+    "messages": [
+        "Authentication failed"
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Object or null | Yes |
+
+
+
+
+## KYC Photo Upload
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/private/kyc/upload-photo
+```
+
+### Sample Request Format
+
+| Parameter            | Type   | Description                                    | Always Present |
+|----------------------|--------|------------------------------------------------|---------------|
+| `photo`           | File | kyc photo | Yes |
+
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+         "Thank you for uploading your photo."
+    ],
+    "data": null
+}
+```
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+         "Thank you for registering with ST Pay. Your account is currently undergoing KYC verification which typically takes 1 to 3 working days to complete. We appreciate your patience during this process."
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 401,
+    "messages": [
+        "Authentication failed"
+    ],
+    "data": null
+}
+```
+
+422
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Please upload another selfie."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Object or null | Yes |
+
+
+
+
+
+
+
+
+
+
