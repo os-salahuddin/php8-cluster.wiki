@@ -43,21 +43,24 @@ This API provides Per transaction Limits information
 
 ### Sample Response Format
 
+### Sample Response Format
+
 | Parameter | Type | Description | Always Present |
 | --- | --- | --- | --- |
 | code | Int | HTTP code (e.g., 200) | Yes |
 | messages | Array | Result messages | Yes |
-| data.send_money_min | Int | Minimum amount allowed for sending money | Yes |
-| data.send_money_max | Int | Maximum amount allowed for sending money | Yes |
-| data.add_money_min | Int | Minimum amount allowed for adding money | Yes |
-| data.add_money_max | Int | Maximum amount allowed for adding money | Yes |
-| data.request_money_min | Int | Minimum amount allowed for requesting money | Yes |
-| data.request_money_max | Int | Maximum amount allowed for requesting money | Yes |
-| data.bank_transfer_min | Int | Minimum amount allowed for bank transfers | Yes |
-| data.bank_transfer_max | Int | Maximum amount allowed for bank transfers | Yes |
-| data.bank_transfer | Int | Maximum limit for total bank transfers | Yes |
-| data.cc_bill_pay_min | Int | Minimum amount allowed for credit card bill payments | Yes |
-| data.cc_bill_pay_max | Int | Maximum amount allowed for credit card bill payments | Yes |
-| data.send_money_criteria | Array | List of rules regarding send money limits | Yes |
-| data.send_money_criteria[] | String | Specific send money rule (e.g., max transaction limit, daily/monthly limit) | Yes |
+| data.cards | Array | List of available cards | Yes |
+| data.cards[].id | Int | Unique identifier for the card | Yes |
+| data.cards[].code | String | Card code | Yes |
+| data.cards[].name | String | Card name | Yes |
+| data.cards[].name_bn | String | Card name in Bangla | Yes |
+| data.cards[].alias | String | Alias of the card | Yes |
+| data.cards[].logo | String | URL of the card logo | Yes |
+| data.cards[].end_points | String | API endpoint for adding money using this card | Yes |
+| data.notices | Object | Notices related to add money transactions | Yes |
+| data.notices.non_beneficiary | String | Limit for users without added bank/MFS account | Yes |
+| data.notices.beneficiary | String | Limit for verified users per transaction | Yes |
+| data.notices.daily_limit | String | Daily limit on adding money | Yes |
+| data.notices.monthly_limit | String | Monthly limit on adding money | Yes |
+
 
