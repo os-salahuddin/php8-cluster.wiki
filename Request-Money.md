@@ -271,3 +271,98 @@ This API provides the recent recipient of request money
 | `data.history[].status.color`       | String  | Hex color code for the status text                 | Yes            |
 | `data.history[].is_actionable`      | Bool    | Indicates whether the request requires action      | Yes            |
 | `data.history[].remarks`            | String  | Additional remarks (empty if not provided)         | No             |
+
+
+
+
+## Accept request
+This API accept the request money
+
+### URL
+
+```
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/request-money/update
+```
+
+### Sample request
+
+```JSON
+{
+    "request_id" : "4645fd78-6b32-4c34-9886-9246709ae7f4",
+    "status": 1
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `request_id` | string | Request id of request money | Yes |
+| `status` | boolean | Accept (i.e status = 1 for accept, status = 2 for decline) | Yes |
+
+
+
+### Sample Response
+
+```JSON
+{
+  "code": 200,
+  "messages": [
+    "Your Money Request has been accepted."
+  ],
+  "data": {
+    "request_id": "443c6605-4547-4234-b1a8-1fc56b55168d",
+    "icon": "https://dev-apigw-personal.deshipay.com/image/icons/request_money.png",
+    "title": {
+      "text": "Money request from",
+      "color": "#03EBA3"
+    },
+    "identity": {
+      "name": "",
+      "mobile_number": "+8801910097586",
+      "photo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/euUgvmbfW0lfGp3y2HpZb4Fim1730183612.png",
+      "color": "#03EBA3"
+    },
+    "amount": {
+      "text": "৳1,500.00",
+      "currency": "BDT",
+      "color": "#03EBA3"
+    },
+    "date": "18 February 2025 17:24 PM",
+    "transaction-type": "Money Request",
+    "status": {
+      "icon": "https://dev-apigw-personal.deshipay.com/image/icons/money-requests/declined.png",
+      "text": "DECLINED",
+      "color": "#FF4D61"
+    },
+    "is_actionable": false
+  }
+}
+```
+
+### Sample Response Format
+
+| Parameter                             | Type    | Description                                       | Always Present |
+|---------------------------------------|---------|---------------------------------------------------|----------------|
+| `code`                                | Int     | HTTP code (e.g., 200)                             | Yes            |
+| `messages`                            | Array   | Result messages                                   | Yes            |
+| `data.request_id`                     | String  | Unique identifier for the money request           | Yes            |
+| `data.icon`                           | String  | URL to the transaction type icon                  | Yes            |
+| `data.title.text`                     | String  | Title text                                        | Yes            |
+| `data.title.color`                    | String  | Hex color code for the title text                 | Yes            |
+| `data.identity.name`                  | String  | Name of the recipient (empty if not available)    | No             |
+| `data.identity.mobile_number`         | String  | Mobile number of the recipient                    | Yes            |
+| `data.identity.photo`                 | String  | URL to the recipient’s profile photo              | Yes            |
+| `data.identity.color`                 | String  | Hex color code for the identity text              | Yes            |
+| `data.amount.text`                    | String  | Transaction amount formatted as text              | Yes            |
+| `data.amount.currency`                | String  | Currency code (e.g., BDT)                         | Yes            |
+| `data.amount.color`                   | String  | Hex color code for the amount text                | Yes            |
+| `data.date`                           | String  | Date and time of the transaction                  | Yes            |
+| `data.transaction-type`               | String  | Type of transaction (e.g., Money Request)         | Yes            |
+| `data.status.icon`                    | String  | URL to the status icon                            | Yes            |
+| `data.status.text`                    | String  | Status text (e.g., DECLINED)                      | Yes            |
+| `data.status.color`                   | String  | Hex color code for the status text                | Yes            |
+| `data.is_actionable`                  | Bool    | Indicates whether the request requires action     | Yes            |
+
+
+
