@@ -62,7 +62,7 @@ This API provides the recent recipient of request money
 
 # Request Money 
 
-## Step - 1
+## Get Summary
 This API provides the recent recipient of request money (Summary API)
 
 ### URL
@@ -114,8 +114,7 @@ This API provides the recent recipient of request money (Summary API)
 | `data.summary.remarks`                  | String | Remarks related to the transaction                  | Yes            |
 
 
-
-## Step -2
+## Execute request
 This API provides the recent recipient of request money
 
 ### URL
@@ -123,6 +122,28 @@ This API provides the recent recipient of request money
 ```
 [GET] http://127.0.0.1:8282/api/v1/private/transaction/request-money/execute
 ```
+
+### Sample request
+
+```JSON
+{
+    "requestee_mobile_number" : "+8801784563942",
+    "amount": 110,
+    "pin": 1235,
+    "remarks": "Test Remarks !"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `requestee_mobile_number` | string | mobile number | Yes |
+| `amount` | Number | amount | Yes |
+| `pin` | string | pin | Yes |
+| `remarks` | string | remarks | Yes |
+
+
 
 ### Sample Response
 
