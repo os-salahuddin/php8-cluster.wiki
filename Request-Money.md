@@ -24,7 +24,7 @@ This API provides the recent recipient of request money
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/UVJi3iPrazEZLs7nfRJZC9sng1695621478.png"
             },
             {
-                "name": "Nazmus Shahadat",
+                "name": "John smith",
                 "mobile_number": "+8801877724434",
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/nGVzNDX3wVZY3lBcIguk8Itrg1724240459.png"
             },
@@ -39,7 +39,7 @@ This API provides the recent recipient of request money
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/qpGmGc5Pel5pEUdyFHQNJgdPc1693130579.png"
             },
             {
-                "name": "Maria Yasmin Nila",
+                "name": "John doe",
                 "mobile_number": "+8801684544812",
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/5QObsPBWJjnuMjzLB4TsQQhWm1671020340.png"
             }
@@ -140,7 +140,7 @@ This API provides the recent recipient of request money
                     "color": "#000000"
                 },
                 "identity": {
-                    "name": "Asif",
+                    "name": "John",
                     "mobile_number": "+8801315595046",
                     "photo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/uAunPoSMD9E2JJeVYBKtZdLpj1692785293.png",
                     "color": "#000000"
