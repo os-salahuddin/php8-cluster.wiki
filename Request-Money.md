@@ -63,7 +63,7 @@ This API provides the recent recipient of request money
 # Request Money 
 
 ## Get Summary
-This API provides the recent recipient of request money (Summary API)
+This API provides the recent recipient of request money
 
 ### URL
 
@@ -81,7 +81,7 @@ This API provides the recent recipient of request money (Summary API)
         "summary": {
             "nature_of_transaction": "Transfer",
             "recipient": {
-                "name": "Asif",
+                "name": "John",
                 "mobile_number": "+8801315595046",
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/thumbnails/uAunPoSMD9E2JJeVYBKtZdLpj1692785293.png"
             },
