@@ -17,7 +17,7 @@ This API provides the merchant information for manual payment
     "data": {
         "merchant": {
             "name": "SHARE & TRIP",
-            "mobile_number": "+8801515623470",
+            "mobile_number": "+88017xxxxxxxx",
             "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/businesslogo/thumbnails/rUjgihCyqPeAVA4KBXmMAlTin1662557327.png",
             "qr_code": "MFY4ak83eTZFVE5IVkNQVnx8RHNUbFZJa1diVC9rMFI3UGYxWjRLVFl0d3A2RVpFQ1RVdkYrWkJ5WjVxVWc2R3VLWUNyR2IvcGpKSjZtU1NRblJ1KzZybHRIWklzMXdlT2xSWDlPTGs4aTc0ZUFzenllNmI0eUhka0RXaDZZTmhQVUllTmFFZDZEcWh0UnhlVTlBUlI1K2lYeVRWT3hSdUh5cXlxelh3UUdzSkUzenVPVkt4UzRUdVBvaWpNPQ=="
         }
@@ -59,7 +59,7 @@ This API provides the manual payment summary details
             "nature_of_transaction": "Transfer",
             "recipient": {
                 "name": "SHARE & TRIP",
-                "mobile_number": "+8801515623470",
+                "mobile_number": "+88017xxxxxxxx",
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/businesslogo/thumbnails/rUjgihCyqPeAVA4KBXmMAlTin1662557327.png"
             },
             "card": null,
@@ -152,7 +152,7 @@ This API performs execution of Make Manual payment request
         "summary": {
             "recipient": {
                 "name": "SHARE & TRIP",
-                "mobile_number": "+8801515623470",
+                "mobile_number": "+88017xxxxxxxx",
                 "avatar": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/businesslogo/thumbnails/rUjgihCyqPeAVA4KBXmMAlTin1662557327.png",
                 "type": "merchant"
             },
@@ -271,8 +271,8 @@ This API provides the Summary Information for QR Payment
             }
         ],
         "receiver": {
-            "name": "Monowar Hossain",
-            "msisdn": "+8801914955310",
+            "name": "John Smith",
+            "msisdn": "+88017xxxxxxxx",
             "thumbnail": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/users/photos/Iyn3RFQ6tuQstqSN1kJbW1SEC1637652142.png",
             "user_type": "consumer"
         }
