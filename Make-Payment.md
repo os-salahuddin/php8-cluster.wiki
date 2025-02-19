@@ -125,7 +125,7 @@ This API provides the manual payment summary details
 }
 ```
 
-## Sample Response Format
+### Sample Response Format
 
 | Parameter                               | Type   | Description                                         | Always Present |
 |-----------------------------------------|--------|-----------------------------------------------------|----------------|
