@@ -1,6 +1,6 @@
 # Credit Card Bill Payment
 
-## Get Summary Information
+## Get Summary
 This API provides the Summary information for credit card bill payment
 
 ### URL
