@@ -1,6 +1,6 @@
 # User Existence
 
-## Check whether user exist or not in our system
+## Check whether user exist or not
 This API check User is already exists in the system
 
 ### URL
