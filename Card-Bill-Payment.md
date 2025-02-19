@@ -52,7 +52,7 @@ This API provides the Summary information for credit card bill payment
             "amount": "৳106.00",
             "charge": "৳2.12",
             "total_payable": "৳108.12",
-            "remarks": "Remarks : Onjon",
+            "remarks": "Test remarks",
             "trxId": "2bf1c1ae-db3e-4e8b-8945-2754f48bad0d",
             "masked_card_no": "411111XXXXXX1111"
         }
