@@ -1,7 +1,7 @@
 # Beneficiary
 
 ## Get beneficiary list
-This API provides the beneficiary list
+This API provides the beneficiary list for MFS
 
 ### URL
 
@@ -71,7 +71,7 @@ This API provides the summary information of request money. If OTP is verified t
 ### URL
 
 ```
-[GET] http://127.0.0.1:8282/api/v1/private/wallet/mfs/beneficiary-add
+[POST] http://127.0.0.1:8282/api/v1/private/wallet/mfs/beneficiary-add
 ```
 
 ### Sample request
@@ -121,7 +121,6 @@ Response 2:
     }
 }
 ```
-
 
 
 ```JSON
@@ -318,8 +317,7 @@ This API is used to verify transaction amount for MFS beneficiary.
 | `data`                              | Mixed   | Object or null                                      | Yes            |
 
 
-
-## Update - beneficiary active or inactive
+## Update Beneficiary - active or inactive
 This API is used to update with active or inactive status for the MFS beneficiary
 
 ### URL
