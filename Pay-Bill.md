@@ -1,4 +1,4 @@
-# Utility Bill Pay Biller
+# Biller
 
 ## Get Biller List
 This API provides the biller list for Utility Bill payment
