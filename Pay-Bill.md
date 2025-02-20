@@ -409,8 +409,6 @@ This API provides the summary information of bill pay
 
 ### Sample Response Format
 
-### Sample Response Format
-
 | Parameter                                | Type   | Description                                         | Always Present |
 |------------------------------------------|--------|-----------------------------------------------------|----------------|
 | `code`                                   | Int    | HTTP code (e.g., 200)                               | Yes            |
@@ -502,8 +500,6 @@ This API Performs execution of utility bill payment
 
 ### Sample Response Format
 
-### Sample Response Format
-
 | Parameter                         | Type   | Description                                          | Always Present |
 |-----------------------------------|--------|------------------------------------------------------|----------------|
 | `code`                            | Int    | HTTP code (e.g., 200)                                | Yes            |
@@ -590,7 +586,7 @@ This API provides history data for utility bill pay
 
 
 ## Beneficiary
-This API provides Beneficiary for pay bill
+This API provides Beneficiary list for pay bill
 
 ### URL
 
@@ -606,7 +602,26 @@ This API provides Beneficiary for pay bill
     "code": 200,
     "messages": [],
     "data": {
-        "beneficiaries": []
+        "beneficiaries": [
+        {
+            "user_id": 1,
+            "biller_logo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/ekshop-biller/desco.png",
+            "display_title": "Electricity Bill Payment",
+            "display_ac_no": "1234567890",
+            "bllr_id": "BLLR123",
+            "srvc_id": "SRVC987",
+            "inpt_pref": "preference_value_1"
+        },
+        {
+            "user_id": 1,
+            "biller_logo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/ekshop-biller/desco.png",
+            "display_title": "Water Bill Payment",
+            "display_ac_no": "9876543210",
+            "bllr_id": "BLLR124",
+            "srvc_id": "SRVC988",
+            "inpt_pref": "preference_value_2"
+        }
+    ]
     }
 }
 ```
@@ -618,4 +633,11 @@ This API provides Beneficiary for pay bill
 |-------------------------------------|---------|------------------------------------------------------|----------------|
 | `code`                                   | Int     | HTTP code (e.g., 200)                             | Yes            |
 | `messages`                               | Array   | Result messages                                   | Yes            |
-| `data.beneficiaries`                          | Object  | List of beneficiary                      | Yes            |
+| `data.beneficiaries`                          | Array   | List of beneficiaries                      | Yes            |
+| `data.beneficiaries.user_id`      | Int     | User ID of the beneficiary                            | Yes            |
+| `data.beneficiaries.biller_logo`  | String  | URL of the biller logo                                | Yes            |
+| `data.beneficiaries.display_title`| String  | Title displayed for the biller                        | Yes            |
+| `data.beneficiaries.display_ac_no`| String  | Account number displayed for the beneficiary          | Yes            |
+| `data.beneficiaries.bllr_id`      | String  | Biller's unique ID                                    | Yes            |
+| `data.beneficiaries.srvc_id`      | String  | Service ID related to the biller                      | Yes            |
+| `data.beneficiaries.inpt_pref`    | String  | Input preferences related to the biller               | Yes            |
