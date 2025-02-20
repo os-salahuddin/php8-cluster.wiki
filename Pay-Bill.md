@@ -512,8 +512,8 @@ This API Performs execution of utility bill payment
 
 
 
-## Bill pay Histories
-This API provides history data for utility bill pay
+## Histories
+This API provides bill pay history data for utility bill pay
 
 ### URL
 
@@ -585,7 +585,7 @@ This API provides history data for utility bill pay
 
 
 
-## Beneficiary
+## Beneficiaries
 This API provides Beneficiary list for pay bill
 
 ### URL
@@ -604,7 +604,7 @@ This API provides Beneficiary list for pay bill
     "data": {
         "beneficiaries": [
         {
-            "user_id": 1,
+            "user_id": 25,
             "biller_logo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/ekshop-biller/desco.png",
             "display_title": "Electricity Bill Payment",
             "display_ac_no": "1234567890",
@@ -613,7 +613,7 @@ This API provides Beneficiary list for pay bill
             "inpt_pref": "preference_value_1"
         },
         {
-            "user_id": 1,
+            "user_id": 25,
             "biller_logo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/ekshop-biller/desco.png",
             "display_title": "Water Bill Payment",
             "display_ac_no": "9876543210",
