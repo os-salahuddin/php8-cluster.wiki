@@ -174,8 +174,8 @@ Response 2:
 | `data.otp_expired_time`                 | Int    | OTP expire time (i.e 2 minutes)                     | Yes            |
 
 
-## OTP Verify
-This API is used to verify otp
+## OTP Verify for beneficiary add
+This API is used to verify otp to add beneficiary
 
 ### URL
 
@@ -188,7 +188,7 @@ This API is used to verify otp
 ```JSON
 {
     "otp": 123456,
-    "account_no": "+8801784563942",
+    "account_no": "+88017xxxxxxxx",
     "mobile_bank_id": "3"
 }
 ```
@@ -247,8 +247,8 @@ This API is used to verify otp
 | `data.status`                      | String   | Status (i.e 'success')                              | Yes            |
 
 
-## Transaction Amount Verify
-This API is used to verify transaction amount for MFS beneficiary
+## Transaction Amount Verify for a beneficiary before transaction processing.
+This API is used to verify transaction amount for MFS beneficiary.
 
 ### URL
 
@@ -260,7 +260,7 @@ This API is used to verify transaction amount for MFS beneficiary
 
 ```JSON
 {
-    "account_no": "+8801784563942",
+    "account_no": "+88017xxxxxxxx",
     "beneficiary_id": 535,
     "transaction_amount": "0.15"
 }
