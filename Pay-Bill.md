@@ -379,9 +379,7 @@ This API provides the summary information of bill pay
 ```JSON
 {
     "code": 200,
-    "messages": [
-        "Limit found"
-    ],
+    "messages": [],
     "data": {
        "summary": {
           "request_id": "2bf1c1ae-db3e-4e8b-8945-2754f48bad0d",
