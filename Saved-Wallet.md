@@ -1,5 +1,3 @@
-# Wallet
-
 ## Get saved wallet
 This API provides list of saved wallet
 
