@@ -176,52 +176,6 @@ This API provides detail information for specific offer by offer id
 | `data.offer[].offer_brand_logo`        | String | URL of the brand logo                               | Yes            |
 
 
-## Get Individual offer details
-This API provides detail information for specific offer by offer id
-
-### URL
-
-```
-[GET] http://127.0.0.1:8282/api/v1/private/offer/7
-```
-
-### Sample Response
-
-```JSON
-{
-    "code": 200,
-    "messages": [],
-    "data": {
-        "offer": [
-            {
-                "offer_title": "North",
-                "link": "https://www.linkedin.com/company/north-end-coffee",
-                "offer_banner": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/marketing/offer/NbUTA8di5tJF6cVUMzKu6RKy81659981844.png",
-                "offer_details": "Ger amazing offer at NorthEnd",
-                "offer_brand_name": "End",
-                "offer_brand_logo": "https://deshipay.s3.ap-southeast-1.amazonaws.com/deshipay/marketing/offer/q0TBwHXbdYxq6q7upfUCXOXCq1659981843.jpg"
-            }
-        ]
-    }
-}
-```
-
-### Sample Response Format
-
-| Parameter                              | Type   | Description                                         | Always Present |
-|----------------------------------------|--------|-----------------------------------------------------|----------------|
-| `code`                                 | Int    | HTTP code (e.g., 200)                               | Yes            |
-| `messages`                             | Array  | Result messages (empty if no messages)              | Yes            |
-| `data.offer`                           | Array  | List of promotional offers                          | Yes            |
-| `data.offer[].offer_title`             | String | Title of the offer                                  | Yes            |
-| `data.offer[].link`                    | String | URL link to the offer                               | Yes            |
-| `data.offer[].offer_banner`            | String | URL of the offer banner image                       | Yes            |
-| `data.offer[].offer_details`           | String | Description of the offer                            | Yes            |
-| `data.offer[].offer_brand_name`        | String | Name of the offer's brand                           | Yes            |
-| `data.offer[].offer_brand_logo`        | String | URL of the brand logo                               | Yes            |
-
-
-
 ## Get offer on limit
 This API provides the offers on limit
 
