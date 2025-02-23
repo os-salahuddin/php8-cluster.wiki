@@ -49,7 +49,6 @@ This API provides list of saved wallet
 | `data.customer_tokens[].created_at`     | String | Timestamp when the wallet was created               | Yes            |
 
 
-
 ## Remove a saved wallet
 This API is used to delete a saved wallet based on private token
 
