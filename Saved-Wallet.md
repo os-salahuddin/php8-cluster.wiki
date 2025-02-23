@@ -31,6 +31,7 @@ This API provides list of saved wallet
                 "business_logo": "https://s3.amazonaws.com/mfs-logos/nagad.png",
                 "created_at": "25 Dec 2022, 11:45 AM"
             }
+        ]
     }
 }
 ```
