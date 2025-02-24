@@ -23,8 +23,6 @@ Total endpoints: 176
 ### API consumed by:
 Mobile App: 71
 
-Sudo API: xx
-
 
 ### Outbound dependencies:
 
@@ -34,7 +32,7 @@ Sudo API: xx
 
 ### Others Misc API Endpoint Usage
 
-## Deshi Invoice  
+## Invoice  
 - **Endpoints:** (22)  
   - `GET /api/v1/invoice/bill-amount-receivable`  
   - `GET /api/v1/invoice/bill-amount-payable`  
