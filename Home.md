@@ -166,7 +166,7 @@ Mobile App: 71
   - `POST /api/v1/private/voucher/offer-purchase/summary`  
   - `POST /api/v1/private/voucher/offer-purchase/execute`  
   - `GET /api/v1/private/wallet/voucher/purchased?status=current`  
-  - `GET /api/v1/private/wallet/voucher/search?search=boitoi
+  - `GET /api/v1/private/wallet/voucher/search?search=boitoi`
 
 - **Status:** Not used currently
 
