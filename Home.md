@@ -36,28 +36,28 @@ Sudo API: xx
 
 ## Deshi Invoice  
 - **Endpoints:** (22)  
-  `GET /api/v1/invoice/bill-amount-receivable`  
-  `GET /api/v1/invoice/bill-amount-payable`  
-  `GET /api/v1/invoice/total-sales`
-  `GET /api/v1/invoice/my-items`
-  `GET /api/v1/invoice/receivable-invoice`
-  `GET /api/v1/invoice/receivable-invoice/1`
-  `GET /api/v1/invoice/privacy-settings`
-  `POST /api/v1/invoice/privacy-settings`
-  `GET /api/v1/private/deshi-invoice-token`
-  `GET /api/v1/invoice/invoice-statuses`
-  `GET /api/v1/invoice/shop`
-  `GET /api/v1/invoice/shop/search?search=bata`
-  `GET /api/v1/invoice/shop/item/10000407`
-  `GET /api/v1/invoice/shop/item/search/10000407`
-  `GET /api/v1/invoice/shop/item/10000407/12`
-  `GET /api/v1/invoice/orders/summary`
-  `POST api/v1/invoice/orders/execution`
-  `GET /api/v1/invoice/orders`
-  `GET /api/v1/invoice/orders/53`
-  `GET /api/v1/invoice/orders/cancel/53`
-  `GET /api/v1/invoice/business/categories`
-  `GET /api/v1/invoice/shop/categories/10000407`
+  - `GET /api/v1/invoice/bill-amount-receivable`  
+  - `GET /api/v1/invoice/bill-amount-payable`  
+  - `GET /api/v1/invoice/total-sales`  
+  - `GET /api/v1/invoice/my-items`  
+  - `GET /api/v1/invoice/receivable-invoice`  
+  - `GET /api/v1/invoice/receivable-invoice/1`  
+  - `GET /api/v1/invoice/privacy-settings`  
+  - `POST /api/v1/invoice/privacy-settings`  
+  - `GET /api/v1/private/deshi-invoice-token`  
+  - `GET /api/v1/invoice/invoice-statuses`  
+  - `GET /api/v1/invoice/shop`  
+  - `GET /api/v1/invoice/shop/search?search=bata`  
+  - `GET /api/v1/invoice/shop/item/10000407`  
+  - `GET /api/v1/invoice/shop/item/search/10000407`  
+  - `GET /api/v1/invoice/shop/item/10000407/12`  
+  - `GET /api/v1/invoice/orders/summary`  
+  - `POST /api/v1/invoice/orders/execution`  
+  - `GET /api/v1/invoice/orders`  
+  - `GET /api/v1/invoice/orders/53`  
+  - `GET /api/v1/invoice/orders/cancel/53`  
+  - `GET /api/v1/invoice/business/categories`  
+  - `GET /api/v1/invoice/shop/categories/10000407`  
 
 - **Status:** Not used currently  
 
