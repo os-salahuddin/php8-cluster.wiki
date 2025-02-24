@@ -36,8 +36,8 @@ Sudo API: xx
 
 ## Deshi Invoice  
 - **Endpoints:** (12)  
-  - `GET /api/v1/invoice/bill-amount-receivable`  
-  - `GET /api/v1/invoice/bill-amount-payable`  
+  `GET /api/v1/invoice/bill-amount-receivable`  
+  `GET /api/v1/invoice/bill-amount-payable`  
 - **Status:** Not used currently  
 
 ## Deals  
