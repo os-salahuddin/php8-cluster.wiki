@@ -97,9 +97,9 @@ Sudo API: xx
   - `GET /api/v1/private/wallet/voucher/brand/all?category_id=17`
   - `GET /api/v1/private/wallet/voucher/brands-of-home`
   - `GET /api/v1/private/wallet/voucher/brand/6f1926ce-01ec-4fdb-bba9-325bfd3b2578/offers`
-  - `POST api/v1/private/voucher/offer-purchase/summary`
-  - `POST api/v1/private/voucher/offer-purchase/execute`
-  - `GET api/v1/private/wallet/voucher/purchased`
+  - `POST /api/v1/private/voucher/offer-purchase/summary`
+  - `POST /api/v1/private/voucher/offer-purchase/execute`
+  - `GET /api/v1/private/wallet/voucher/purchased`
   - `GET /api/v1/private/wallet/voucher/search?search=Aarong`
   - `GET /api/v1/categories`
   - `GET /api/v1/categories/12`
