@@ -71,6 +71,11 @@ Mobile App: 71
   - `POST /api/v1/auth/forgot-password/reset`
 - **Status:** Not used currently (Replaced by PIN-based authentication)  
 
+## Reset PIN  
+- **Endpoints:** (1)  
+  - `POST /api/v1/auth/reset-pin/upload-verification-document`
+- **Status:** Used by mobile app
+
 ## Bank & Branch List  
 - **Endpoints:** (2)  
   - `GET /api/v1/private/banks`  
@@ -112,3 +117,107 @@ Mobile App: 71
   - `GET /api/v1/purchase/check/7843bd2a-0da3-408d-959b-f37b60c47ca6`
 
 - **Status:** Not used currently
+
+
+### TOPUP 
+- **Endpoints:** (5)  
+  - `GET /api/v1/private/wallet/mobile-recharge/mobile-operators`  
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-amount`
+  - `POST /api/v1/private/wallet/mobile-recharge/execute`
+  - `POST /api/v1/mobile-recharge/operators`
+  - `POST /api/v1/purchase/execute`
+
+- **Status:** Not used currently
+
+
+
+### Mobile Recharge 
+- **Endpoints:** (10)  
+  - `POST /api/v1/private/wallet/mobile-recharge/my-offer-plans`  
+  - `POST /api/v1/private/wallet/mobile-recharge/voice-plans`
+  - `POST /api/v1/private/wallet/mobile-recharge/internet-plans`
+  - `POST /api/v1/private/wallet/mobile-recharge/bundle-plans`
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-my-plan`
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-voice-plan`
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-internet-plan`
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-bundle-plan`
+  - `GET /api/v1/private/wallet/mobile-recharge/mobile-operators`
+  - `POST /api/v1/private/wallet/mobile-recharge/summary-using-amount`
+  - `POST /api/v1/private/wallet/mobile-recharge/execute`
+
+- **Status:** Not used currently
+
+
+
+### Invoice Payment
+- **Endpoints:** (2)  
+  - `POST /api/v1/private/transaction/invoice-payment/confirmation`  
+  - `POST /api/v1/private/transaction/invoice-payment/execute`
+
+- **Status:** Not used currently
+
+
+### Offer & Promotion - Discount Card Purchage
+- **Endpoints:** (8)  
+  - `GET /api/v1/private/wallet/voucher/brands-of-home`  
+  - `GET /api/v1/private/wallet/voucher/categories`  
+  - `GET /api/v1/private/wallet/voucher/brand/all?category_id=10`  
+  - `GET /api/v1/private/wallet/voucher/brand/6f1926ce-01ec-4fdb-bba9-325bfd3b2578/offers`  
+  - `POST /api/v1/private/voucher/offer-purchase/summary`  
+  - `POST /api/v1/private/voucher/offer-purchase/execute`  
+  - `GET /api/v1/private/wallet/voucher/purchased?status=current`  
+  - `GET /api/v1/private/wallet/voucher/search?search=boitoi
+
+- **Status:** Not used currently
+
+
+### Instant Money Transfer
+- **Endpoints:** (4)  
+  - `POST /api/v1/private/transaction/withdraw-money-npsb-mtb/ib/ob-get-balance`  
+  - `POST /api/v1/private/transaction/instant-money-transfer/summary`  
+  - `POST /api/v1/private/transaction/instant-money-transfer/execute`  
+  - `GET /api/v1/private/transaction/instant-money-transfer/history`  
+
+- **Status:** Not used currently
+
+### Add Money
+- **Endpoints:** (18)  
+  - `GET /nagad/payment/verify?req_reference_id=`  
+  - `GET /upay/payment/verify?invoice_id=`  
+  - `GET /bkash/payment/verify?req_reference_id=100002578_66bdc6e54a233`  
+  - `GET /api/v1/private/transaction/instant-money-transfer/history`  
+  - `GET /api/v1/private/transaction/add-money/sebl/create/8`
+  - `POST /api/v1/private/transaction/add-money/sebl-cs/create/10`
+  - `POST /sebl-cs/ipn`
+  - `POST /add-money-by-card-sebl/payment-reverify`
+  - `POST /sebl-cs/card/payment/cs-verify`
+  - `POST /api/v1/private/transaction/add-money/card/create/1`
+  - `POST /card/payment/cs-verify`
+  - `POST /api/v1/private/transaction/add-money/cbl/create/3`
+  - `POST /add-money/cbl/verify`
+  - `POST /api/v1/private/transaction/add-money-mtb/ib/create`
+  - `POST /api/v1/private/transaction/add-money-mtb/ib/delete-link-account`
+  - `POST /add-money-by-ib/mtb-verify`
+  - `GET /api/v1/private/transaction/add-money/ib/lists`
+  - `POST /api/v1/private/transaction/add-money/response`
+
+- **Status:** used by mobile app
+
+
+### Add Money via Bank
+- **Endpoints:** (3)  
+  - `POST /api/v1/private/transaction/add-money-bank-request/summary`
+  - `POST /api/v1/private/transaction/add-money-bank-request/execute`
+  - `GET /api/v1/private/transaction/add-money-bank-request/history`
+
+- **Status:** used by mobile app
+
+
+### Withdraw Money via Bank
+- **Endpoints:** (3)  
+  - `POST /api/v1/private/transaction/withdraw-money-bank-request/summary`
+  - `POST /api/v1/private/transaction/withdraw-money-bank-request/execute`
+  - `GET /api/v1/private/transaction/withdraw-money-bank-request/history`
+
+
+- **Status:** used by mobile app
