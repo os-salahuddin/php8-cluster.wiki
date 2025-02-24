@@ -111,4 +111,4 @@ Mobile App: 71
   - `POST /api/v1/purchase/execute`
   - `GET /api/v1/purchase/check/7843bd2a-0da3-408d-959b-f37b60c47ca6`
 
-- **Status:** Not used currently  
+- **Status:** Not used currently
