@@ -1,6 +1,6 @@
-#Card
+# Card
 
-## Get Add Money Channel List for Card
+## Get Channel List
 This API provides the add money card lists(i.e visa, amex)
 
 ### URL
@@ -115,7 +115,7 @@ This API provides the add money card lists(i.e visa, amex)
 | data.notices.monthly_limit | String | Monthly limit on adding money | Yes |
 
 
-## Add money request to a Card(e.g brac bank) with a amount
+## Add money request [BRAC]
 
 ### URL
 
@@ -157,15 +157,62 @@ This API provides the add money card lists(i.e visa, amex)
 | `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                                | Yes            |
 
 
+## Add money request [MTB]
 
-## Get Add money response for Card
+### URL
+
+```
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money-mtb/ib/create
+```
+
+### Sample Response
+
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Could not initiate transaction : "
+    ],
+    "data": [
+        []
+    ]
+}
+```
+
+### Sample Response Format
+
+| Parameter               | Type   | Description                                                         | Always Present |
+|-------------------------|--------|---------------------------------------------------------------------|----------------|
+| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
+| `messages`              | Array  | Result messages                                                     | Yes            |
+| `data`                  | String | Payment URL for redirecting to the payment gateway                  | Yes            |
+
+
+
+## Get Add money response
 This API provides a response after money has been successfully added using a channel value (e.g., card). If the correct channel value is provided, the response will be 1 indicating success. If an incorrect channel value is provided, the response will be 2 indicating an error
 
 ### URL
 
 ```
-[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/response
+[POST] http://127.0.0.1:8282/api/v1/private/transaction/add-money/response
 ```
+
+
+### Sample request
+
+```JSON
+{
+    "channel" : "card"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `channel` | string | Channel value (e.g card) | Yes |
+
 
 ### Sample Response
 
@@ -248,7 +295,7 @@ Response 2:
 
 # MFS
 
-## Get Add Money Channel List for MFS list
+## Get Channel List
 
 ### URL
 
@@ -315,14 +362,30 @@ Response 2:
 | `data.notices.monthly_limit` | String | Monthly limit on adding money                                      | Yes            |
 
 
-
-## Add money to MFS (e.g naged)
+## Add money
 
 ### URL
 
 ```
 [GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/mfs/nagad/summary
 ```
+
+### Sample request
+
+```JSON
+{
+    "mfs":2,
+    "amount":100
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mfs` | string | value (e.g nagad = 2) | Yes |
+| `amount` | Number | amount | Yes |
+
 
 ### Sample Response
 
@@ -357,12 +420,12 @@ Response 2:
 
 # IB
 
-## Add money to MFS (e.g naged)
+## Get Channel List
 
 ### URL
 
 ```
-[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/add-money/ib/lists
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/ib/lists
 ```
 
 ### Sample Response
