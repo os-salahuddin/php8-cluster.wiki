@@ -159,20 +159,6 @@ This API is used to read all notification
 [POST] http://127.0.0.1:8282/api/v1/private/user/notification/read-all
 ```
 
-### Sample request
-
-```JSON
-{
-    "id" : "5729eb43-2ef6-47da-8e3f-5066f6c69c0c",
-}
-```
-
-### Sample Request Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| `id` | string | unique id of a notification | Yes |
-
 
 ### Sample Response
 
@@ -193,4 +179,3 @@ This API is used to read all notification
 | `code`                                | Int    | HTTP code (e.g., 200)                            | Yes            |
 | `messages`                            | Array  | Result messages (empty if no messages)           | Yes            |
 | `data`                                | Mixed  |  Object or null                                  | Yes            |
-
