@@ -21,7 +21,7 @@
 Total endpoints: 176
 
 ### API consumed by:
-Mobile App: 82
+Mobile App: 83
 
 
 ### Outbound dependencies:
@@ -31,16 +31,6 @@ Mobile App: 82
 
 
 ### Others Misc API Endpoint Usage
-
-## Reset PIN  
-- **Endpoints:** (1)  
-  - `POST /api/v1/auth/reset-pin/upload-verification-document`
-- **Status:** Used by mobile app
-
-### Shop Promotions  
-- **Endpoints:** (1)  
-  - `GET /api/v1/private/shop-promotions/show-all`  
-- **Status:** Used by the mobile app
 
 ### Add Money
 - **Endpoints:** (15)  
@@ -59,15 +49,6 @@ Mobile App: 82
   - `POST /add-money/cbl/verify`
   - `POST /api/v1/private/transaction/add-money-mtb/ib/delete-link-account`
   - `POST /add-money-by-ib/mtb-verify`
-- **Status:** used by mobile app
-
-
-### Add Money via Bank
-- **Endpoints:** (3)  
-  - `POST /api/v1/private/transaction/add-money-bank-request/summary`
-  - `POST /api/v1/private/transaction/add-money-bank-request/execute`
-  - `GET /api/v1/private/transaction/add-money-bank-request/history`
-
 - **Status:** used by mobile app
 
 
@@ -194,4 +175,17 @@ Mobile App: 82
   - `POST /api/v1/private/transaction/instant-money-transfer/execute`  
   - `GET /api/v1/private/transaction/instant-money-transfer/history`  
 
+- **Status:** Not used currently
+
+### Add Money via Bank
+- **Endpoints:** (3)  
+  - `POST /api/v1/private/transaction/add-money-bank-request/summary`
+  - `POST /api/v1/private/transaction/add-money-bank-request/execute`
+  - `GET /api/v1/private/transaction/add-money-bank-request/history`
+
+- **Status:** Not used currently
+
+### Shop Promotions  
+- **Endpoints:** (1)  
+  - `GET /api/v1/private/shop-promotions/show-all`  
 - **Status:** Not used currently
