@@ -21,7 +21,7 @@
 Total endpoints: 176
 
 ### API consumed by:
-Mobile App: 71
+Mobile App: 82
 
 
 ### Outbound dependencies:
@@ -42,15 +42,8 @@ Mobile App: 71
   - `GET /api/v1/private/shop-promotions/show-all`  
 - **Status:** Used by the mobile app
 
-### Notification  
-- **Endpoints:** (3)  
-  - `GET /api/v1/private/user/notifications`  
-  - `POST /api/v1/private/user/notification`  
-  - `POST /api/v1/private/user/notification/read-all`  
-- **Status:** Used by the mobile app for notifications  
-
 ### Add Money
-- **Endpoints:** (18)  
+- **Endpoints:** (15)  
   - `GET /nagad/payment/verify?req_reference_id=`  
   - `GET /upay/payment/verify?invoice_id=`  
   - `GET /bkash/payment/verify?req_reference_id=100002578_66bdc6e54a233`  
@@ -64,12 +57,8 @@ Mobile App: 71
   - `POST /card/payment/cs-verify`
   - `POST /api/v1/private/transaction/add-money/cbl/create/3`
   - `POST /add-money/cbl/verify`
-  - `POST /api/v1/private/transaction/add-money-mtb/ib/create`
   - `POST /api/v1/private/transaction/add-money-mtb/ib/delete-link-account`
   - `POST /add-money-by-ib/mtb-verify`
-  - `GET /api/v1/private/transaction/add-money/ib/lists`
-  - `POST /api/v1/private/transaction/add-money/response`
-
 - **Status:** used by mobile app
 
 
@@ -78,16 +67,6 @@ Mobile App: 71
   - `POST /api/v1/private/transaction/add-money-bank-request/summary`
   - `POST /api/v1/private/transaction/add-money-bank-request/execute`
   - `GET /api/v1/private/transaction/add-money-bank-request/history`
-
-- **Status:** used by mobile app
-
-
-### Withdraw Money via Bank
-- **Endpoints:** (3)  
-  - `POST /api/v1/private/transaction/withdraw-money-bank-request/summary`
-  - `POST /api/v1/private/transaction/withdraw-money-bank-request/execute`
-  - `GET /api/v1/private/transaction/withdraw-money-bank-request/history`
-
 
 - **Status:** used by mobile app
 
@@ -133,12 +112,6 @@ Mobile App: 71
   - `POST /api/v1/auth/forgot-password/verify-otp`
   - `POST /api/v1/auth/forgot-password/reset`
 - **Status:** Not used currently
-
-## Bank & Branch List  
-- **Endpoints:** (2)  
-  - `GET /api/v1/private/banks`  
-  - `GET /api/v1/bank/branches?bank_id=1`  
-- **Status:** Created to use in future
 
 ### Voucher 
 - **Endpoints:** (19)  
