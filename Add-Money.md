@@ -169,6 +169,24 @@ This API provides the add money card lists(i.e visa, amex)
 
 ```JSON
 {
+    "code": 200,
+    "messages": [
+        "Payment Initiated Successfully"
+    ],
+    "data": {
+        "url": "https://mtbpay.mutualtrustbank.com/pg/paymentpage.htm?PaymentID=101202504928479782",
+        "status_urls": {
+            "success": "https://dev-apigw-personal.deshipay.com/add-money-by-card/success",
+            "failed": "https://dev-apigw-personal.deshipay.com/add-money-by-card/failed",
+            "cancel": "https://dev-apigw-personal.deshipay.com/add-money-by-card/cancel"
+        },
+        "has_beneficiary": true
+    }
+}
+```
+
+```JSON
+{
     "code": 422,
     "messages": [
         "Sorry! Could not initiate transaction : "
@@ -185,7 +203,12 @@ This API provides the add money card lists(i.e visa, amex)
 |-------------------------|--------|---------------------------------------------------------------------|----------------|
 | `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
 | `messages`              | Array  | Result messages                                                     | Yes            |
-| `data`                  | String | Payment URL for redirecting to the payment gateway                  | Yes            |
+| `data.url`              | String | Payment URL for redirecting to the payment gateway                  | Yes            |
+| `data.status_urls`      | Object | Object containing the success, failure, and cancel URLs             | Yes            |
+| `data.status_urls.success` | String | URL for success status                                              | Yes            |
+| `data.status_urls.failed` | String | URL for failure status                                              | Yes            |
+| `data.status_urls.cancel` | String | URL for canceled payment status                                     | Yes            |
+| `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                                | Yes            |
 
 
 
