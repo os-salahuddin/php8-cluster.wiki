@@ -632,3 +632,127 @@ Response 2:
 | `data.notices.beneficiary`        | String | Limit for verified users per transaction                              | Yes            |
 | `data.notices.daily_limit`        | String | Daily limit on adding money                                           | Yes            |
 | `data.notices.monthly_limit`      | String | Monthly limit on adding money                                         | Yes            |
+
+
+## Add money
+
+### URL
+
+```
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money-mtb/ib/create
+```
+
+### Sample request
+
+```JSON
+{
+    "amount":100,
+    "account_no":"131xxxxxxxx93",
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `amount` | Number | amount | Yes |
+| `account_no` | string | account no | Yes |
+
+
+### Sample Response
+
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": {
+        "redirect_url": "https://sandbox.mtbpay.com/checkout/MTAwNTE1MTUyMjc5Mi42ODMwMDIwMDcxMDQyMjUuSW52MjAyMjEwMDQxNTMzMjIuMTIzNDU2Nzg5",
+        "status_urls": {
+            "success": "https://dev-apigw-marketing.deshipay.com/nagad/success",
+            "failed": "https://dev-apigw-marketing.deshipay.com/nagad/failed",
+            "cancel": "https://dev-apigw-marketing.deshipay.com/nagad/cancel"
+        }
+    }
+}
+```
+
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "Sorry! Could not initiate transaction : "
+    ],
+    "data": [
+        []
+    ]
+}
+```
+
+### Sample Response Format
+
+| Parameter               | Type   | Description                                                         | Always Present |
+|-------------------------|--------|---------------------------------------------------------------------|----------------|
+| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
+| `messages`              | Array  | Result messages                                                     | Yes            |
+| `data.redirect_url`     | String | URL for redirecting to the payment page                             | Yes            |
+| `data.status_urls`      | Object | Object containing the success, failure, and cancel URLs             | Yes            |
+| `data.status_urls.success` | String | URL for success status                                           | Yes            |
+| `data.status_urls.failed` | String | URL for failure status                                            | Yes            |
+| `data.status_urls.cancel` | String | URL for canceled payment status                                   | Yes            |
+
+
+
+## Remove Linked account [MTB]
+
+### URL
+
+```
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money-mtb/ib/delete-link-account
+```
+
+### Sample request
+
+```JSON
+{
+    "link_token":"LBM|S2xxxxxxxxxxxxxx503",
+    "account_no":"131xxxxxxxx93",
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `link_token` | string | token | Yes |
+| `account_no` | string | account no | Yes |
+
+
+### Sample Response
+
+```JSON
+{
+    "code": 200,
+    "messages": [
+       "success"
+    ],
+    "data": null
+}
+```
+
+```JSON
+{
+    "code": 500,
+    "messages": [
+        "Sorry! Something went wrong. Please try again later."
+    ],
+    "data": null
+}
+```
+
+### Sample Response Format
+
+| Parameter               | Type   | Description                                                         | Always Present |
+|-------------------------|--------|---------------------------------------------------------------------|----------------|
+| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
+| `messages`              | Array  | Result messages                                                     | Yes            |
+| `data`                  | Mixed | Object or null                                                       | Yes            |
