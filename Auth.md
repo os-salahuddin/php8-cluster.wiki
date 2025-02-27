@@ -5,13 +5,13 @@ This API provides app version, maintenance status, and feature configuration
 ## Get Version
 This route provides the current app information for Android and iOS, a list of active features, Firebase channels, and checks whether the system is in maintenance mode.
 
-### Version Init Request
+### URL
 
 ```
 [GET] http://127.0.0.1:8282/api/v2/version
 ```
 
-### Version Response Format
+### Sample Response
 
 
 ```JSON
@@ -99,13 +99,12 @@ This route provides the current app information for Android and iOS, a list of a
 }
 ```
 
-### Version Response Format
+### Sample Response Format
 
-|     |     |     |     |
-| --- | --- | --- | --- |
 | Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
 | code | Int | HTTP code (e.g. 200) | Yes |
-| message | String | Result message | Yes |
+| message | Array | Result message | Yes |
 | data.is_maintenance | Boolean | Indicates whether system is in maintenance mode | Yes |
 | data.android | String | Current app version for android | Yes |
 | data.ios | String | Current app version for ios | Yes |
@@ -114,29 +113,32 @@ This route provides the current app information for Android and iOS, a list of a
 
 
 
-# SignUp - Verify whether MSSISDN already belongs to an user or not
+# SignUp 
 
-### /api/v2/auth/signup/existence
+These API provides personal account signup in 4 steps:
 
-### Request
+* Step-1: Input a valid mobile number to check if the number exist in our database.
+* Step-2: If the number does not exist, generate an OTP for verification.
+* Step-3: After OTP verification, store Firebase verification info.
+* Step-4: Final step: Accept T&C and set a PIN, which will be used for login and transactions.
+
+## Verify whether MSISDN already associated with a user
+This api checks if the MSISDN belongs to a user or not.
  
- [POST] http://127.0.0.1:8282/api/v2/auth/signup/existence
-
-
-Form Data
-| Key     | Value Example  | Description                  |
-|---------|--------------|------------------------------|
-| `msisdn` | `1234567890` | The mobile number to check. |
-
-
-Example Request Using cURL
-```sh
-curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "msisdn=1234567890"
+### URL
 ```
+[POST] http://127.0.0.1:8282/api/v2/auth/signup/existence
+```
+### Sample Request Format
 
-### Response
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `msisdn` | string | mobile number | Yes |
+
+
+### Sample Response
 
 200
 ```JSON
@@ -176,32 +178,34 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 }
 ```
 
+### Sample Response Format
 
-# SignUp - OTP Verify
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.otp_expired_time | Int | otp expired time | No |
+| data.status | string | status text | No |
+| error_title | string | Validation error tag (i.e E_PIN_ERROR for otp doesn't matched)  | No |
 
-### /api/v2/auth/signup/verify-otp
+## OTP Verify
+This route verifies otp for a mobile number
 
-### Request
- 
- [POST] http://127.0.0.1:8282/api/v2/auth/signup/verify-otp
-
-
-Form Data
-| Key     | Value Example  | Description                  |
-|---------|--------------|------------------------------|
-| `mobile_number` | `8801784563942` | The mobile number to check. |
-| `otp` | `123456` | otp. |
-
-
-Example Request Using cURL
-```sh
-curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "mobile_number=8801784563942" \
-     -d "otp=123456"
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signup/verify-otp
 ```
 
-### Response
+### Sample Request Format
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `otp` | string | Sent otp | Yes |
+
+
+### Sample Response
 
 200
 ```JSON
@@ -261,31 +265,38 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 }
 ```
 
-# SignUp - Store Firebase Mobile Number Verification Information
+### Sample Response Format
 
-### /api/v2/auth/signup/firebase-auth-info
-
-### Request
- 
- [POST] http://127.0.0.1:8282/api/v2/auth/signup/firebase-auth-info
-
-
-Form Data
-| Key     | Value Example  | Description                  |
-|---------|--------------|------------------------------|
-| `mobile_number` | `8801784563942` | The mobile number to check. |
-| `uid` | `a7f9b3c2-4d1e-11ee-b962-0242ac120002` | A long random text. |
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.otp_expired_time | Int | otp expired time | No |
+| data.status | string | status text | No |
+| error_title | string | Validation error tag (i.e E_PIN_ERROR for otp doesn't matched)  | No |
 
 
-Example Request Using cURL
-```sh
-curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "mobile_number=8801784560010" \
-     -d "uid=a7f9b3c2-4d1e-11ee-b962-0242ac120002"
+
+## Store Firebase Mobile Number Verification Information
+This route stores the user information in firebase
+
+### URL
+
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signup/firebase-auth-info
 ```
 
-### Response
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | string | mobile number | Yes |
+| `uid` | string | user uid | Yes  |
+
+
+### Sample Response
 
 200
 ```JSON
@@ -310,86 +321,37 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 }
 ```
 
-# SignUp - Store Firebase Mobile Number Verification Information
+### Sample Response Format
 
-### /api/v2/auth/signup/firebase-auth-info
-
-### Request
- 
- [POST] http://127.0.0.1:8282/api/v2/auth/signup/firebase-auth-info
-
-
-Form Data
-| Key     | Value Example  | Description                  |
-|---------|--------------|------------------------------|
-| `mobile_number` | `8801784563942` | The mobile number to check. |
-| `uid` | `a7f9b3c2-4d1e-11ee-b962-0242ac120002` | A long random text. |
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
 
 
-Example Request Using cURL
-```sh
-curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "mobile_number=8801784560010" \
-     -d "uid=a7f9b3c2-4d1e-11ee-b962-0242ac120002"
+## Accept T&C + Completion
+This route confirm whether user accepted T&C and finish signup process, after signup finished, system store data in password history, pin history, set default account type, set self referral code, assign default level and user id attribute.
+
+### URL
+
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/signup/completion
 ```
 
-### Response
+### Sample Request Format
 
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Thank you for the information."
-    ],
-    "data": null
-}
-```
+The table below provides form data (application/x-www-form-urlencoded) request body.
 
-422
-```JSON
-{
-    "code": 422,
-    "messages": [
-        "The mobile number format is invalid."
-    ],
-    "data": null,
-    "error_title": null
-}
-```
-
-# SignUp - SignUp Accept T&C + SignUp Completion
-
-### /api/v2/auth/signup/completion
-
-### Request
- 
- [POST] http://127.0.0.1:8282/api/v2/auth/signup/completion
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| `mobile_number` | String | mobile number | Yes |
+| `accept` | String | Whether user accepted or not | Yes  |
+| `otp` | String | Sent otp | Yes  |
+| `pin` | String | user pin | Yes  |
+| `confirm_pin` | String | confirmation pin | Yes  |
 
 
-Form Data
-| Key     | Value Example  | Description                  |
-|---------|--------------|------------------------------|
-| `mobile_number` | `8801784563942` | The mobile number to check. |
-| `accept` | `1` | accepted or not. |
-| `otp` | `123456` | Sent Otp. |
-| `pin` | `1235` | Pin. |
-| `confirm_pin` | `1235` | Pin confirmation. |
-
-
-Example Request Using cURL
-```sh
-curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
-     -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "mobile_number=8801784560010" \
-     -d "accept=1"
-     -d "otp=123456"
-     -d "pin=1235"
-     -d "confirm_pin=1235"
-```
-
-### Response
+### Sample Response
 
 200
 ```JSON
@@ -438,7 +400,15 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 }
 ```
 
+### Sample Response Format
 
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.token | string | User access token | No |
+| data.kyc_status | Boolean | Is kyc verified| No |
+| data.invoice_token | string | Invoice token | No |
 
 
 
@@ -448,7 +418,7 @@ curl -X POST "http://127.0.0.1:8282/api/v2/auth/signup/existence" \
 This api is used for sign in, sign in with otp(new device) and sign in pin set verify otp.
 
 
-## Sign In
+## Sign In Without OTP
  
 ### URL
 ```
@@ -459,7 +429,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 
 ```JSON
 {
-    "mobile_number" : "+8801784563942",
+    "mobile_number" : "+88017xxxxxxxx",
     "pin": "1235",
     "device_id": "A156FE5F-0A64-4D92-B671-D80A29BCB008"
 }
@@ -543,7 +513,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 ```JSON
 {
     "device_id": "A156FE5F-0A64-4D92-B671-D80A29BCB008",
-    "mobile_number": "+8801910097586",
+    "mobile_number": "+88017xxxxxxxx",
     "otp": "123456",
     "pin": "1235"
 }
@@ -650,7 +620,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 
 ```JSON
 {
-    "mobile_number": "+8801910097586",
+    "mobile_number": "+88017xxxxxxxx",
     "otp": "123456"
 }
 ```
@@ -661,6 +631,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 | --- | --- | --- | --- |
 | `mobile_number` | string | mobile number | Yes |
 | `otp` | string | otp | Yes |
+| `pin` | string | user pin | Yes |
 
 
 ### Sample Response
@@ -729,7 +700,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 
 ```JSON
 {
-    "mobile_number": "+8801910097586",
+    "mobile_number": "+88017xxxxxxxx",
     "otp": "123456",
     "pin": "1235",
     "confirm_pin": "1235"
@@ -775,7 +746,7 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 {
     "code": 422,
     "messages": [
-        "Security PIN setup process failed
+        "Security PIN setup process failed"
     ],
     "data": null
 }
@@ -802,50 +773,6 @@ This api is used for sign in, sign in with otp(new device) and sign in pin set v
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Reset Pin 
 This api is responsible to reset pin.
 
@@ -860,7 +787,7 @@ This api is responsible to reset pin.
 
 ```JSON
 {
-    "mobile_number": "+8801910097586"
+    "mobile_number": "+88017xxxxxxxx"
 }
 ```
 
@@ -929,7 +856,7 @@ This api is responsible to reset pin.
 
 ```JSON
 {
-    "mobile_number": "+8801910097586",
+    "mobile_number": "+88017xxxxxxxx",
     "otp": "123456"
 }
 ```
@@ -979,184 +906,6 @@ This api is responsible to reset pin.
 | data.token | String | temporary token | No |
 
 
-
-## NID upload (If not exists)
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
-```
-
-### Sample Request Format
-
-The table below provides form data (application/x-www-form-urlencoded) request body.
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| `token` | string | token | Yes |
-| `document_type_id` | Int | document type id | Yes |
-| `document_copy` | File | NID front | Yes |
-| `document_copy_2` | File | NID back | Yes |
-| `nid_no` | string | nid no | Yes |
-| `date_of_birth` | string | date of birth | Yes |
-
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Thank you for uploading your verification document information."
-    ],
-    "data": null
-}
-```
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Sorry! User already added one verification document of this type"
-    ],
-    "data": null
-}
-```
-
-404
-```JSON
-{
-    "code": 404,
-    "messages": [
-        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
-    ],
-    "data": null
-}
-```
-
-403
-```JSON
-{
-    "code": 403,
-    "messages": [
-        "Sorry! Incorrect PIN"
-    ],
-    "data": null
-}
-```
-
-422
-```JSON
-{
-    "code": 422,
-    "messages": [
-        "The document copy field is required.",
-        "The document copy 2 field is required."
-    ],
-    "data": null,
-    "error_title": null
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data | Mixed | Response data (null or object) | No |
-
-
-## NID upload (If not exists)
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
-```
-
-### Sample Request Format
-
-The table below provides form data (application/x-www-form-urlencoded) request body.
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| `token` | string | token | Yes |
-| `document_type_id` | Int | document type id | Yes |
-| `document_copy` | File | NID front | Yes |
-| `document_copy_2` | File | NID back | Yes |
-| `nid_no` | string | nid no | Yes |
-| `date_of_birth` | string | date of birth | Yes |
-
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Thank you for uploading your verification document information."
-    ],
-    "data": null
-}
-```
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Sorry! User already added one verification document of this type"
-    ],
-    "data": null
-}
-```
-
-404
-```JSON
-{
-    "code": 404,
-    "messages": [
-        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
-    ],
-    "data": null
-}
-```
-
-403
-```JSON
-{
-    "code": 403,
-    "messages": [
-        "Sorry! Incorrect PIN"
-    ],
-    "data": null
-}
-```
-
-422
-```JSON
-{
-    "code": 422,
-    "messages": [
-        "The document copy field is required.",
-        "The document copy 2 field is required."
-    ],
-    "data": null,
-    "error_title": null
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data | Mixed | Response data (null or object) | No |
-
-
-
 ## Selfie Verification
 
 ### URL
@@ -1230,83 +979,6 @@ The table below provides form data (application/x-www-form-urlencoded) request b
 | code | Int | HTTP code (e.g. 200) | Yes |
 | message | Array | Result message | Yes |
 | data.status | String | Selfie verify status | No |
-
-
-
-## Selfie Verification
-
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/verify-selfie
-```
-
-### Sample Request Format
-
-The table below provides form data (application/x-www-form-urlencoded) request body.
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| `mobile_number` | string | mobile number | Yes |
-| `token` | String | document type id | Yes |
-| `selfie` | File | Selfie | Yes |
-
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Congratulations! Selfie verification completed."
-    ],
-    "data": {
-        "status": "selfie_verified"
-    }
-}
-```
-
-404
-```JSON
-{
-    "code": 404,
-    "messages": [
-        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
-    ],
-    "data": null
-}
-```
-
-403
-```JSON
-{
-    "code": 403,
-    "messages": [
-        "Sorry! Incorrect PIN"
-    ],
-    "data": null
-}
-```
-
-422
-```JSON
-{
-    "code": 422,
-    "messages": [
-        "Sorry! Image upload failed. Please try again"
-    ],
-    "data": null
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data.status | String | Selfie verify status | No |
-
 
 
 ## Reset Pin
@@ -1318,7 +990,7 @@ The table below provides form data (application/x-www-form-urlencoded) request b
 
 ```JSON
 {
-    "mobile_number": "+8801784563942",
+    "mobile_number": "+88017xxxxxxxx",
     "token": "$2y$10$dwmf07d4nGVUfteVWzka9.L3RxgCJeI5j8fnElrq45tF/6qNwIyIu",
     "pin": "1235",
     "confirm_pin": "1235"
@@ -1364,7 +1036,7 @@ The table below provides form data (application/x-www-form-urlencoded) request b
 {
     "code": 404,
     "messages": [
-        "Sorry! This user profile not found.
+        "Sorry! This user profile not found."
     ],
     "data": null
 }
@@ -1388,116 +1060,6 @@ The table below provides form data (application/x-www-form-urlencoded) request b
 | code | Int | HTTP code (e.g. 200) | Yes |
 | message | Array | Result message | Yes |
 | data | Mixed | Object or null | Yes |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Terms and Conditions
-This api provides Terms and conditions data.
-
-
-## General 
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/general
-```
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Success"
-    ],
-    "data": {
-        "text": "https://stpay.net/terms-condition"
-    }
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data.text | String | T&C text for general | Yes |
-
-
-## konnect 
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/konnect
-```
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Success"
-    ],
-    "data": {
-        "text": "https://stpay.net/terms-condition?content=konnect"
-    }
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data.text | String | T&C text for Konnect | Yes |
-
-
-## Biometric 
-### URL
-```
-[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/biometric
-```
-
-### Sample Response
-
-200
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Success"
-    ],
-    "data": {
-        "text": "https://stpay.net/terms-condition?content=biometric"
-    }
-}
-```
-
-### Sample Response Format
-
-| Parameter | Type | Description | Always Present |
-| --- | --- | --- | --- |
-| code | Int | HTTP code (e.g. 200) | Yes |
-| message | Array | Result message | Yes |
-| data.text | String | T&C text for biometric | Yes |
-
-
-
 
 
 
@@ -1637,10 +1199,95 @@ This api provides Terms and conditions data.
 
 
 
+# Terms and Conditions
+This api provides Terms and conditions data.
 
 
+## General 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/general
+```
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for general | Yes |
 
 
+## konnect 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/konnect
+```
+
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition?content=konnect"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for Konnect | Yes |
 
 
+## Biometric 
+### URL
+```
+[POST] http://127.0.0.1:8282/api/v1/terms-and-conditions/biometric
+```
 
+### Sample Response
+
+200
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Success"
+    ],
+    "data": {
+        "text": "https://stpay.net/terms-condition?content=biometric"
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data.text | String | T&C text for biometric | Yes |
