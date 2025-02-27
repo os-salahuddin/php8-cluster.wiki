@@ -906,6 +906,103 @@ This api is responsible to reset pin.
 | data.token | String | temporary token | No |
 
 
+
+## NID upload during reset pin (If not exists)
+
+### URL
+
+```
+[POST] http://127.0.0.1:8282/api/v2/auth/reset-pin/upload-verification-document
+```
+
+
+### Sample Request Format
+
+The table below provides form data (application/x-www-form-urlencoded) request body.
+
+| Parameter | Type | Description | Always Present |
+| ------------- | ------------- | --------------- | ------------------- |
+| `token` | string | token | Yes |
+| `document_type_id` | Int | document type id | Yes |
+| `document_copy` | File | NID front | Yes |
+| `document_copy_2` | File | NID back | Yes |
+| `nid_no` | string | nid no | Yes |
+| `date_of_birth` | string | date of birth | Yes |
+
+
+### Sample Response
+
+200
+
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Thank you for uploading your verification document information."
+    ],
+    "data": null
+}
+```
+
+200
+
+```JSON
+{
+    "code": 200,
+    "messages": [
+        "Sorry! User already added one verification document of this type"
+    ],
+    "data": null
+}
+```
+
+404
+
+```JSON
+{
+    "code": 404,
+    "messages": [
+        "Sorry! This user does not have any ST Pay account. Please sign up to continue the journey"
+    ],
+    "data": null
+}
+```
+
+403
+
+```JSON
+{
+    "code": 403,
+    "messages": [
+        "Sorry! Incorrect PIN"
+    ],
+    "data": null
+}
+```
+
+422
+
+```JSON
+{
+    "code": 422,
+    "messages": [
+        "The document copy field is required.",
+        "The document copy 2 field is required."
+    ],
+    "data": null,
+    "error_title": null
+}
+```
+
+### Sample Response Format
+| Parameter | Type | Description | Always Present |
+| --- | --- | --- | --- |
+| code | Int | HTTP code (e.g. 200) | Yes |
+| message | Array | Result message | Yes |
+| data | Mixed | Response data (null or object) | No |
+
+
+
 ## Selfie Verification
 
 ### URL
