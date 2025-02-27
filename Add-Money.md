@@ -1,7 +1,7 @@
 # Card
 
 ## Get Channel List
-This API provides the add money card lists(i.e visa, amex)
+This API provides the add money card lists (i.e visa, amex)
 
 ### URL
 
@@ -115,13 +115,84 @@ This API provides the add money card lists(i.e visa, amex)
 | data.notices.monthly_limit | String | Monthly limit on adding money | Yes |
 
 
-## Add money request
+## Add money request [EBL]
 
 ### URL
 
 ```
-[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/brac/create/4
+[POST] http://127.0.0.1:8282/api/v1/private/transaction/add-money/card/create/1
 ```
+
+### Sample request
+
+```JSON
+{
+    "amount" : 10,
+    "email_address" : "john@test.com"
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| -------------- | -------------- | ---------------- | ------------------- |
+| `amount`       | Number         | value            | Yes                 |
+
+
+### Sample Response
+
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": {
+        "url": "https://dev-apigw-personal.deshipay.com/add-money-by-card/create/100001650_67c046c62e3cf",
+        "status_urls": {
+            "success": "https://dev-apigw-personal.deshipay.com/add-money-by-card/success",
+            "failed": "https://dev-apigw-personal.deshipay.com/add-money-by-card/failed",
+            "cancel": "https://dev-apigw-personal.deshipay.com/add-money-by-card/cancel"
+        },
+        "has_beneficiary": true
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter               | Type   | Description                                                         | Always Present |
+|-------------------------|--------|---------------------------------------------------------------------|----------------|
+| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
+| `messages`              | Array  | Result messages                                                     | Yes            |
+| `data.url`              | String | Payment URL for redirecting to the payment gateway                  | Yes            |
+| `data.status_urls`      | Object | Object containing the success, failure, and cancel URLs             | Yes            |
+| `data.status_urls.success` | String | URL for success status                                              | Yes            |
+| `data.status_urls.failed` | String | URL for failure status                                              | Yes            |
+| `data.status_urls.cancel` | String | URL for canceled payment status                                     | Yes            |
+| `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                                | Yes            |
+
+
+## Add money request [BRAC]
+
+### URL
+
+```
+[POST] http://127.0.0.1:8282/api/v1/private/transaction/add-money/brac/create/4
+```
+
+### Sample request
+
+```JSON
+{
+    "amount" : 10
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| -------------- | -------------- | ---------------- | ------------------- |
+| `amount`       | Number         | value            | Yes                 |
+
 
 ### Sample Response
 
@@ -155,6 +226,62 @@ This API provides the add money card lists(i.e visa, amex)
 | `data.status_urls.failed` | String | URL for failure status                                              | Yes            |
 | `data.status_urls.cancel` | String | URL for canceled payment status                                     | Yes            |
 | `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                                | Yes            |
+
+
+
+## Add money request [SEBL]
+
+### URL
+
+```
+[POST] http://127.0.0.1:8282/api/v1/private/transaction/add-money/sebl-cs/create/10
+```
+
+### Sample request
+
+```JSON
+{
+    "amount" : 10
+}
+```
+
+### Sample Request Format
+
+| Parameter | Type | Description | Always Present |
+| -------------- | -------------- | ---------------- | ------------------- |
+| `amount`       | Number         | value            | Yes                 |
+
+
+### Sample Response
+
+```JSON
+{
+    "code": 200,
+    "messages": [],
+    "data": {
+        "url": "https://dev-apigw-personal.deshipay.com/add-money-by-card-sebl/create/100001650_67c043eb161b7",
+        "status_urls": {
+            "success": "https://dev-apigw-personal.deshipay.com/add-money-by-card/success",
+            "failed": "https://dev-apigw-personal.deshipay.com/add-money-by-card/failed",
+            "cancel": "https://dev-apigw-personal.deshipay.com/add-money-by-card/cancel"
+        },
+        "has_beneficiary": true
+    }
+}
+```
+
+### Sample Response Format
+
+| Parameter               | Type   | Description                                                         | Always Present |
+|-------------------------|--------|---------------------------------------------------------------------|----------------|
+| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
+| `messages`              | Array  | Result messages                                                     | Yes            |
+| `data.url`              | String | Payment URL for redirecting to the payment gateway                  | Yes            |
+| `data.status_urls`      | Object | Object containing the success, failure, and cancel URLs             | Yes            |
+| `data.status_urls.success` | String | URL for success status                                           | Yes            |
+| `data.status_urls.failed` | String | URL for failure status                                            | Yes            |
+| `data.status_urls.cancel` | String | URL for canceled payment status                                   | Yes            |
+| `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                               | Yes            |
 
 
 ## Get Add money response
@@ -393,7 +520,7 @@ Response 2:
 ### URL
 
 ```
-[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/ib/lists
+[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money/add-money/ib/lists
 ```
 
 ### Sample Response
@@ -447,58 +574,3 @@ Response 2:
 | `data.notices.beneficiary`        | String | Limit for verified users per transaction                              | Yes            |
 | `data.notices.daily_limit`        | String | Daily limit on adding money                                           | Yes            |
 | `data.notices.monthly_limit`      | String | Monthly limit on adding money                                         | Yes            |
-
-
-## Add money request
-
-### URL
-
-```
-[GET] http://127.0.0.1:8282/api/v1/private/transaction/add-money-mtb/ib/create
-```
-
-### Sample Response
-
-```JSON
-{
-    "code": 200,
-    "messages": [
-        "Payment Initiated Successfully"
-    ],
-    "data": {
-        "url": "https://mtbpay.mutualtrustbank.com/pg/paymentpage.htm?PaymentID=101202504928479782",
-        "status_urls": {
-            "success": "https://dev-apigw-personal.deshipay.com/add-money-by-card/success",
-            "failed": "https://dev-apigw-personal.deshipay.com/add-money-by-card/failed",
-            "cancel": "https://dev-apigw-personal.deshipay.com/add-money-by-card/cancel"
-        },
-        "has_beneficiary": true
-    }
-}
-```
-
-```JSON
-{
-    "code": 422,
-    "messages": [
-        "Sorry! Could not initiate transaction : "
-    ],
-    "data": [
-        []
-    ]
-}
-```
-
-### Sample Response Format
-
-| Parameter               | Type   | Description                                                         | Always Present |
-|-------------------------|--------|---------------------------------------------------------------------|----------------|
-| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
-| `messages`              | Array  | Result messages                                                     | Yes            |
-| `data.url`              | String | Payment URL for redirecting to the payment gateway                  | Yes            |
-| `data.status_urls`      | Object | Object containing the success, failure, and cancel URLs             | Yes            |
-| `data.status_urls.success` | String | URL for success status                                              | Yes            |
-| `data.status_urls.failed` | String | URL for failure status                                              | Yes            |
-| `data.status_urls.cancel` | String | URL for canceled payment status                                     | Yes            |
-| `data.has_beneficiary`  | Bool   | Whether the payment has a beneficiary                                | Yes            |
-
