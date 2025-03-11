@@ -14,7 +14,7 @@ link here
 ### URL
 
 ```
-[POST] https://dev-middletire.deshipay.com/api/v1/mtb/lb-execute
+[POST] https://dev-middletire.deshipay.com/api/v1/mtb/lb-execute/LinkAccountBankURL
 ```
 
 ### Sample request
