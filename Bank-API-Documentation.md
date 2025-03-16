@@ -22,7 +22,7 @@ The following headers must be included in the request for authentication:
 
 | Header        | Type   | Description                                       | Required |
 |---------------|--------|---------------------------------------------------|----------|
-| `Content-Type` | String | Must be set to `application/json`                | Yes      |
+| `Content-Type` | String | `application/json`                | Yes      |
 | `userName`    | String | The API username         | Yes      |
 | `password`    | String | The API password       | Yes      |
 | `ChannelId`   | String | A unique identifier for the requesting channel  | Yes      |
