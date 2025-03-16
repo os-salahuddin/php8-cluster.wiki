@@ -9,7 +9,7 @@ https://drive.google.com/drive/folders/1RF6QQhmV3IKU14vG2brTw5aK2Q-z8kbj
 
 # MTB
 
-## Add money initiate request [Account Link Request]
+## Add money initiate request [Link Account Request]
 
 ### URL
 
