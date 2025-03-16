@@ -9,13 +9,24 @@ https://drive.google.com/drive/folders/1RF6QQhmV3IKU14vG2brTw5aK2Q-z8kbj
 
 # MTB
 
-## Add money initiate request
+## Add money initiate request [Account Link Request]
 
 ### URL
 
 ```
 [POST] http://127.0.0.1:8001/api/v1/mtb/lb-execute/LinkAccountBankURL
 ```
+
+### Request Headers  
+The following headers must be included in the request for authentication:  
+
+| Header        | Type   | Description                                       | Required |
+|---------------|--------|---------------------------------------------------|----------|
+| `Content-Type` | String | Must be set to `application/json`                | Yes      |
+| `userName`    | String | The API username         | Yes      |
+| `password`    | String | The API password       | Yes      |
+| `ChannelId`   | String | A unique identifier for the requesting channel  | Yes      |
+
 
 ### Sample request
 
@@ -44,13 +55,13 @@ https://drive.google.com/drive/folders/1RF6QQhmV3IKU14vG2brTw5aK2Q-z8kbj
 | `version`                  | String  | API version                   | No             |
 | `timestamp`                | String  | Request timestamp (YYYYMMDDHHMMSS) | Yes       |
 | `redirectURL`              | String  | Redirect URL                   | No             |
-| `originatorConversationId` | String  | Unique conversation ID         | Yes            |
-| `linkSessionId`            | String  | Session ID for linking         | Yes            |
+| `originatorConversationId` | String  | Alphanumeric unique identifier | Yes            |
+| `linkSessionId`            | String  | L+3 character for wallet identifier+ YYYYMMDD HHMMSSMsMsMsRRR RR   |  Yes  |
 | `kycInfo.dob`              | String  | Date of birth (DD/MM/YYYY)     | Yes            |
 | `kycInfo.nid`              | String  | National ID number             | Yes            |
 | `kycInfo.nid2`             | String  | Additional NID                 | No             |
 | `userMSISDN`               | String  | User's mobile number           | Yes            |
-| `accountNumber`            | String  | Bank account number            | Yes            |
+| `accountNumber`            | String  | accountNumber+userMSISDN       | Yes            |
 | `signature`                | String  | Security signature             | Yes            |
 
 
@@ -58,18 +69,41 @@ https://drive.google.com/drive/folders/1RF6QQhmV3IKU14vG2brTw5aK2Q-z8kbj
 
 ```JSON
 {
+  "version": "V1.0",
+  "timestamp": "20220310153032",
+  "errorCode": "0000",
+  "errorDesc": "Link Account Bank Request Successful",
+  "authURL": "",
+  "originatorConversationId": "",
+  "linkSessionId": "",
+  "linkToken": "",
+  "userMSISDN": "",
+  "accountNumber": ""
+}
+```
+
+```JSON
+{
   "code": 422,
   "messages": [
     "Sorry! Could not initiate transaction : "
   ],
-  "data": [[""]]
+  "data": []
 }
 ```
 
 
 ### Sample Response Format
 
-| Parameter               | Type   | Description                                                         | Always Present |
-|-------------------------|--------|---------------------------------------------------------------------|----------------|
-| `code`                  | Int    | HTTP code (e.g., 200)                                               | Yes            |
-| `messages`              | Array  | Result messages                                                     | Yes            |
+| Parameter                  | Type     | Description                                            | Always Present |
+|----------------------------|----------|--------------------------------------------------------|----------------|
+| `version`                  | String   | API version                                           | Yes            |
+| `timestamp`                | String   | Timestamp of the response in `yyyyMMddHHmmss` format | Yes            |
+| `errorCode`                | String   | Error code of the response                           | Yes            |
+| `errorDesc`                | String   | Description of the error or success message         | Yes            |
+| `authURL`                  | String   | Authentication URL (if applicable)                   | No             |
+| `originatorConversationId` | String   | Unique identifier for the transaction originator     | No             |
+| `linkSessionId`            | String   | Session ID for linked account request               | No             |
+| `linkToken`                | String   | Token for linking the account                       | No             |
+| `userMSISDN`               | String   | User's mobile number                                | No             |
+| `accountNumber`            | String   | Linked account number                               | No             |
