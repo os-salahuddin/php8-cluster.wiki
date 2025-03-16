@@ -3,7 +3,7 @@
 ## Pdf Link
 
 ```
-link here
+https://drive.google.com/drive/folders/1RF6QQhmV3IKU14vG2brTw5aK2Q-z8kbj
 ```
 
 
